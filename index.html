@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ಶ್ರೀವೀರ ಪ್ರಿಂಟರ್ಸ್ - Scan to Print</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" />
+
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 15px;
+      background-color: #f4f6f9;
+      color: #333;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 2px solid #e8f0fe;
+      padding-bottom: 12px;
+    }
+    h2 { margin: 0; color: #1a73e8; font-size: 20px; }
+    .status-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #e8f0fe;
+      color: #174ea6;
+    }
+    .status-pill.success { background: #e6f4ea; color: #137333; }
+    .status-pill.sending { background: #fef7e0; color: #b06000; }
+
+    .upload-box {
+      text-align: center;
+      padding: 18px;
+      border: 2px dashed #1a73e8;
+      border-radius: 10px;
+      background: #f8fbff;
+      margin-bottom: 14px;
+    }
+    .upload-box input[type="file"] {
+      font-size: 15px;
+    }
+    .copies-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+    .copies-bar input[type="number"] {
+      width: 65px;
+      padding: 6px;
+      border: 1px solid #9aa0a6;
+      border-radius: 6px;
+      font-size: 15px;
+      text-align: center;
+    }
+
+    .img-container {
+      width: 100%;
+      max-height: 440px;
+      margin-top: 10px;
+      overflow: hidden;
+      background: #222;
+      border-radius: 8px;
+      display: none;
+    }
+    img { max-width: 100%; display: block; }
+
+    .controls, .sliders {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sliders {
+      background: #f8f9fa;
+      padding: 12px;
+      border-radius: 8px;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      background-color: #1a73e8;
+      color: white;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+    button:hover { background-color: #1558b0; }
+    button.secondary { background-color: #5f6368; }
+    button.success { background-color: #188038; }
+    button.success:hover { background-color: #137333; }
+    button.danger { background-color: #c5221f; padding: 7px 12px; font-size: 13px; }
+    button:disabled { background-color: #ccc; cursor: not-allowed; }
+
+    .preview-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e0e0e0;
+      display: none;
+    }
+    .preview-box canvas {
+      max-width: 100%;
+      max-height: 380px;
+      border: 1px solid #aaa;
+      display: block;
+      margin: 12px auto;
+      background: #fff;
+    }
+
+    .pages-section {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 2px solid #1a73e8;
+    }
+    .pages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .page-card {
+      border: 1px solid #dadce0;
+      border-radius: 8px;
+      padding: 10px;
+      background: #fafafa;
+      text-align: center;
+    }
+    .page-card img {
+      width: 100%;
+      height: 155px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid #eee;
+      margin: 6px auto 8px;
+    }
+    .page-meta {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .page-meta input {
+      width: 48px;
+      padding: 4px;
+      border: 1px solid #bdc1c6;
+      border-radius: 4px;
+    }
+    .page-actions {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+    }
+    .page-actions button.small {
+      padding: 5px 8px;
+      font-size: 12px;
+      background: #3c4043;
+    }
+
+    .final-print-bar {
+      margin-top: 20px;
+      text-align: center;
+      padding: 16px;
+      background: #e6f4ea;
+      border: 1px solid #a8dab5;
+      border-radius: 10px;
+    }
+    .final-print-bar button.big-print {
+      font-size: 17px;
+      padding: 14px 32px;
+      background-color: #188038;
+    }
+    .note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="header-bar">
+      <h2>ಶ್ರೀವೀರ ಪ್ರಿಂಟರ್ಸ್ - ಸ್ಕ್ಯಾನ್ & ಪ್ರಿಂಟ್</h2>
+      <span class="status-pill" id="statusPill">ಸಿದ್ಧವಾಗಿದೆ</span>
+    </div>
+
+    <div class="upload-box">
+      <div style="margin-bottom:8px; font-weight:600; color:#174ea6;">ಫೋಟೋ ತೆಗೆಯಿರಿ ಅಥವಾ ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಿ (Auto Crop ಆಗುತ್ತದೆ)</div>
+      <input type="file" id="fileInput" accept="image/*" capture="environment" />
+    </div>
+
+    <div class="copies-bar">
+      <label>ಪ್ರತಿಗಳು (Copies): <input type="number" id="globalCopies" min="1" value="1"></label>
+    </div>
+
+    <div class="img-container" id="imgContainer">
+      <img id="image" alt="Uploaded Document" />
+    </div>
+
+    <div class="controls">
+      <div>
+        <button class="secondary" onclick="rotateImg(-90)">↺ ಎಡಕ್ಕೆ</button>
+        <button class="secondary" onclick="rotateImg(90)">↻ ಬಲಕ್ಕೆ</button>
+        <button class="secondary" onclick="runSmartAutoCrop()" id="autoCropBtn" disabled>✨ Auto Crop</button>
+      </div>
+      <button id="cropBtn" disabled onclick="applyCrop()">✂️ ಕ್ರಾಪ್ & ಪ್ರಿವ್ಯೂ</button>
+    </div>
+
+    <div class="preview-box" id="previewBox">
+      <h3 style="text-align:center; margin:0; font-size:16px;">ಪುಟದ ಅಡ್ಜಸ್ಟ್‌ಮೆಂಟ್</h3>
+      <div class="sliders">
+        <label>ಬ್ರೈಟ್‌ನೆಸ್: <input type="range" id="bright" min="60" max="170" value="108"></label>
+        <label>ಕಾಂಟ್ರಾಸ್ಟ್: <input type="range" id="contrast" min="60" max="220" value="135"></label>
+        <label><input type="checkbox" id="bwMode" checked> ಬ್ಲ್ಯಾಕ್ & ವೈಟ್ (Xerox)</label>
+      </div>
+      <canvas id="finalCanvas"></canvas>
+      <div style="text-align:center; margin-top:10px;">
+        <button class="success" onclick="addPageToList()">➕ ಈ ಪುಟವನ್ನು ಸೇರಿಸಿ</button>
+      </div>
+    </div>
+
+    <div class="pages-section">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <h3 style="margin:0;">ಸೇರಿಸಿದ ಪುಟಗಳು (<span id="pageCount">0</span>)</h3>
+        <button class="danger" id="clearBtn" disabled onclick="clearAllPages()">🗑️ ಎಲ್ಲಾ ತೆಗೆಯಿರಿ</button>
+      </div>
+
+      <div class="pages-grid" id="pagesGrid"></div>
+
+      <div class="final-print-bar">
+        <button class="big-print" id="sendPrintBtn" disabled onclick="sendToShopPrinter()">🖨️ ಪ್ರಿಂಟ್‌ಗೆ ಕಳುಹಿಸಿ</button>
+        <div class="note">ನೀವು ಪ್ರಿಂಟ್ ಕ್ಲಿಕ್ ಮಾಡಿದ ತಕ್ಷಣ ಸೈಬರ್ ಕೆಫೆಯ ಕಂಪ್ಯೂಟರ್‌ಗೆ ಫೈಲ್ ಹೋಗಿ, ಅನುಮತಿಯ ನಂತರ ಪ್ರಿಂಟ್ ಬರುತ್ತದೆ.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    // === ನಿಮ್ಮ Supabase ಮಾಹಿತಿ ===
+    const SUPABASE_URL = "https://terrdoqmdjrscniiyqzc.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_TWj35iV1qqRgIRlccHA7QQ_hItwt2Y0";
+    const STORAGE_BUCKET = "print-pdfs";
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const statusPill = document.getElementById('statusPill');
+    const fileInput = document.getElementById('fileInput');
+    const imgContainer = document.getElementById('imgContainer');
+    const image = document.getElementById('image');
+    const cropBtn = document.getElementById('cropBtn');
+    const autoCropBtn = document.getElementById('autoCropBtn');
+    const previewBox = document.getElementById('previewBox');
+    const finalCanvas = document.getElementById('finalCanvas');
+    const ctx = finalCanvas.getContext('2d');
+    const brightInput = document.getElementById('bright');
+    const contrastInput = document.getElementById('contrast');
+    const bwMode = document.getElementById('bwMode');
+    const globalCopiesInput = document.getElementById('globalCopies');
+    const pagesGrid = document.getElementById('pagesGrid');
+    const pageCountEl = document.getElementById('pageCount');
+    const clearBtn = document.getElementById('clearBtn');
+    const sendPrintBtn = document.getElementById('sendPrintBtn');
+
+    let cropper = null;
+    let croppedCanvasRaw = null;
+    let pages = [];
+
+    function setStatus(text, type = '') {
+      statusPill.textContent = text;
+      statusPill.className = 'status-pill ' + type;
+    }
+
+    // ಅಂಚುಗಳನ್ನು ಗುರುತಿಸಿ ನಿಖರವಾಗಿ ಕ್ರಾಪ್ ಮಾಡುವ Smart Auto-Crop ಲಾಜಿಕ್
+    function detectDocumentBounds(imgEl) {
+      const sampleW = 240;
+      const scale = sampleW / imgEl.naturalWidth;
+      const sampleH = Math.max(1, Math.round(imgEl.naturalHeight * scale));
+
+      const tempCanvas = document.createElement('canvas');
+      tempCanvas.width = sampleW;
+      tempCanvas.height = sampleH;
+      const tCtx = tempCanvas.getContext('2d');
+      tCtx.drawImage(imgEl, 0, 0, sampleW, sampleH);
+
+      const { data } = tCtx.getImageData(0, 0, sampleW, sampleH);
+
+      // ಮೂಲೆಗಳ (corners) ಸರಾಸರಿ ಬಣ್ಣವನ್ನು ಬ್ಯಾಕ್‌ಗ್ರೌಂಡ್ ಎಂದು ಪರಿಗಣಿಸುವುದು
+      const corners = [
+        [2, 2], [sampleW - 3, 2], [2, sampleH - 3], [sampleW - 3, sampleH - 3]
+      ];
+      let bgR = 0, bgG = 0, bgB = 0;
+      corners.forEach(([x, y]) => {
+        const idx = (y * sampleW + x) * 4;
+        bgR += data[idx]; bgG += data[idx + 1]; bgB += data[idx + 2];
+      });
+      bgR /= 4; bgG /= 4; bgB /= 4;
+
+      let minX = sampleW, minY = sampleH, maxX = 0, maxY = 0;
+      let foundPixels = 0;
+
+      for (let y = 2; y < sampleH - 2; y++) {
+        for (let x = 2; x < sampleW - 2; x++) {
+          const idx = (y * sampleW + x) * 4;
+          const r = data[idx], g = data[idx + 1], b = data[idx + 2];
+          const diff = Math.abs(r - bgR) + Math.abs(g - bgG) + Math.abs(b - bgB);
+          const brightness = (r + g + b) / 3;
+
+          // ಬ್ಯಾಕ್‌ಗ್ರೌಂಡ್‌ಗಿಂತ ಭಿನ್ನವಾಗಿರುವ ಅಥವಾ ಬಿಳಿ ಕಾಗದದ ಭಾಗವನ್ನು ಗುರುತಿಸುವುದು
+          if (diff > 55 || (brightness > 185 && (bgR + bgG + bgB) / 3 < 160)) {
+            if (x < minX) minX = x;
+            if (x > maxX) maxX = x;
+            if (y < minY) minY = y;
+            if (y > maxY) maxY = y;
+            foundPixels++;
+          }
+        }
+      }
+
+      if (foundPixels < sampleW * sampleH * 0.08 || maxX <= minX || maxY <= minY) {
+        return null;
+      }
+
+      // ಸ್ವಲ್ಪ ಮಾರ್ಜಿನ್ (padding) ನೀಡಿ ನಿಖರ ಅಳತೆ ನೀಡುವುದು
+      const pad = 3;
+      minX = Math.max(0, minX - pad);
+      minY = Math.max(0, minY - pad);
+      maxX = Math.min(sampleW, maxX + pad);
+      maxY = Math.min(sampleH, maxY + pad);
+
+      return {
+        x: minX / scale,
+        y: minY / scale,
+        width: (maxX - minX) / scale,
+        height: (maxY - minY) / scale
+      };
+    }
+
+    window.runSmartAutoCrop = () => {
+      if (!cropper || !image.naturalWidth) return;
+      const bounds = detectDocumentBounds(image);
+      if (bounds) {
+        cropper.setData(bounds);
+        setStatus('Auto Crop ಆಗಿದೆ ✅', 'success');
+      } else {
+        cropper.setCropBoxData({ left: 10, top: 10 });
+        setStatus('ಸಿದ್ಧವಾಗಿದೆ', '');
+      }
+    };
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        image.src = event.target.result;
+        imgContainer.style.display = 'block';
+        previewBox.style.display = 'none';
+        if (cropper) cropper.destroy();
+
+        cropper = new Cropper(image, {
+          viewMode: 1,
+          autoCropArea: 0.92,
+          responsive: true,
+          background: false,
+          ready() {
+            window.runSmartAutoCrop();
+          }
+        });
+        cropBtn.disabled = false;
+        autoCropBtn.disabled = false;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    window.rotateImg = (deg) => { if (cropper) cropper.rotate(deg); };
+
+    window.applyCrop = () => {
+      if (!cropper) return;
+      croppedCanvasRaw = cropper.getCroppedCanvas({
+        fillColor: '#ffffff',
+        imageSmoothingEnabled: true,
+        imageSmoothingQuality: 'high'
+      });
+      previewBox.style.display = 'block';
+      updateFilters();
+      previewBox.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    function updateFilters() {
+      if (!croppedCanvasRaw) return;
+      finalCanvas.width = croppedCanvasRaw.width;
+      finalCanvas.height = croppedCanvasRaw.height;
+      ctx.filter = `brightness(${brightInput.value}%) contrast(${contrastInput.value}%) ${bwMode.checked ? 'grayscale(100%)' : 'grayscale(0%)'}`;
+      ctx.drawImage(croppedCanvasRaw, 0, 0);
+    }
+
+    brightInput.oninput = updateFilters;
+    contrastInput.oninput = updateFilters;
+    bwMode.onchange = updateFilters;
+
+    window.addPageToList = () => {
+      if (!finalCanvas.width || !finalCanvas.height) return;
+      pages.push({
+        dataUrl: finalCanvas.toDataURL('image/jpeg', 0.92),
+        width: finalCanvas.width,
+        height: finalCanvas.height,
+        copies: Math.max(1, parseInt(globalCopiesInput.value, 10) || 1)
+      });
+      renderPages();
+      previewBox.style.display = 'none';
+      imgContainer.style.display = 'none';
+      if (cropper) { cropper.destroy(); cropper = null; }
+      cropBtn.disabled = true;
+      autoCropBtn.disabled = true;
+      fileInput.value = '';
+      setStatus(`ಪುಟ ${pages.length} ಸೇರಿಸಲಾಗಿದೆ`, 'success');
+    };
+
+    globalCopiesInput.onchange = () => {
+      const c = Math.max(1, parseInt(globalCopiesInput.value, 10) || 1);
+      pages.forEach((p) => { p.copies = c; });
+      renderPages();
+    };
+
+    function renderPages() {
+      pagesGrid.innerHTML = '';
+      pageCountEl.textContent = pages.length;
+      const hasPages = pages.length > 0;
+      clearBtn.disabled = !hasPages;
+      sendPrintBtn.disabled = !hasPages;
+
+      pages.forEach((p, idx) => {
+        const div = document.createElement('div');
+        div.className = 'page-card';
+        div.innerHTML = `
+          <div><strong>ಪುಟ ${idx + 1}</strong></div>
+          <img src="${p.dataUrl}" alt="Page ${idx + 1}" />
+          <div class="page-meta">
+            <label>ಪ್ರತಿಗಳು: <input type="number" min="1" value="${p.copies}" onchange="changePageCopies(${idx}, this.value)"></label>
+          </div>
+          <div class="page-actions">
+            <button class="small" ${idx === 0 ? 'disabled' : ''} onclick="movePage(${idx}, -1)">↑</button>
+            <button class="small" ${idx === pages.length - 1 ? 'disabled' : ''} onclick="movePage(${idx}, 1)">↓</button>
+            <button class="danger" onclick="removePage(${idx})">ಅಳಿಸಿ</button>
+          </div>
+        `;
+        pagesGrid.appendChild(div);
+      });
+    }
+
+    window.changePageCopies = (i, c) => { pages[i].copies = Math.max(1, parseInt(c, 10) || 1); };
+    window.movePage = (i, d) => {
+      const t = i + d;
+      if (t < 0 || t >= pages.length) return;
+      [pages[i], pages[t]] = [pages[t], pages[i]];
+      renderPages();
+    };
+    window.removePage = (i) => { pages.splice(i, 1); renderPages(); };
+    window.clearAllPages = () => {
+      if (!confirm('ಎಲ್ಲಾ ಪುಟಗಳನ್ನು ತೆಗೆದುಹಾಕಬೇಕೇ?')) return;
+      pages = [];
+      renderPages();
+      setStatus('ಸಿದ್ಧವಾಗಿದೆ', '');
+    };
+
+    function buildPdfBlob() {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pdfW = pdf.internal.pageSize.getWidth();
+      const pdfH = pdf.internal.pageSize.getHeight();
+      const margin = 8;
+      const maxW = pdfW - margin * 2;
+      const maxH = pdfH - margin * 2;
+
+      let added = 0;
+      pages.forEach((p) => {
+        const copies = Math.max(1, parseInt(p.copies, 10) || 1);
+        for (let c = 0; c < copies; c++) {
+          if (added > 0) pdf.addPage();
+          const ratio = p.width / p.height;
+          let rw = maxW, rh = maxW / ratio;
+          if (rh > maxH) { rh = maxH; rw = maxH * ratio; }
+          pdf.addImage(p.dataUrl, 'JPEG', (pdfW - rw) / 2, (pdfH - rh) / 2, rw, rh);
+          added++;
+        }
+      });
+      return { blob: pdf.output('blob'), sheets: added };
+    }
+
+    window.sendToShopPrinter = async function () {
+      if (SUPABASE_ANON_KEY.startsWith('YOUR_')) {
+        return alert('ಮೊದಲು ಕೋಡ್‌ನಲ್ಲಿ ನಿಮ್ಮ SUPABASE_ANON_KEY ಹಾಕಿ.');
+      }
+      if (!pages.length) return;
+
+      sendPrintBtn.disabled = true;
+      setStatus('ಪ್ರಿಂಟರ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...', 'sending');
+
+      try {
+        const { blob, sheets } = buildPdfBlob();
+        const jobId = `PRINT-${Date.now()}`;
+        const pdfPath = `${jobId}/${jobId}_${sheets}_Sheets.pdf`;
+
+        const { error: upErr } = await supabase.storage
+          .from(STORAGE_BUCKET)
+          .upload(pdfPath, blob, { contentType: 'application/pdf', upsert: true });
+        if (upErr) throw new Error(`Upload ವಿಫಲ: ${upErr.message}`);
+
+        const { error: insErr } = await supabase.from('orders').insert({
+          id: jobId,
+          pdf_path: pdfPath,
+          bw_sheets: sheets,
+          color_sheets: 0,
+          total_amount: 0,
+          status: 'pending'
+        });
+        if (insErr) throw new Error(`ಕಳುಹಿಸಲು ವಿಫಲ: ${insErr.message}`);
+
+        setStatus('ಪ್ರಿಂಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ! ✅', 'success');
+        alert('ನಿಮ್ಮ ಫೈಲ್ ಸೈಬರ್ ಕೆಫೆಗೆ ಕಳುಹಿಸಲಾಗಿದೆ! ಅಂಗಡಿ ಮಾಲೀಕರು ಅನುಮತಿ ನೀಡಿದ ತಕ್ಷಣ ಪ್ರಿಂಟ್ ಬರುತ್ತದೆ.');
+        pages = [];
+        renderPages();
+      } catch (err) {
+        alert(err.message);
+        setStatus('ದೋಷ ಉಂಟಾಗಿದೆ', '');
+        sendPrintBtn.disabled = false;
+      }
+    };
+  </script>
+</body>
+</html>
