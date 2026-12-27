@@ -8,7 +8,7 @@
   <style>
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      max-width: 920px;
+      max-width: 960px;
       margin: 20px auto;
       padding: 0 15px;
       background-color: #f4f6f9;
@@ -17,8 +17,8 @@
     .card {
       background: #fff;
       padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
     }
     .header-bar {
       display: flex;
@@ -26,9 +26,38 @@
       align-items: center;
       margin-bottom: 16px;
       flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 2px solid #e8f0fe;
-      padding-bottom: 12px;
+      gap: 12px;
+      padding-bottom: 8px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-logo {
+      height: 64px;
+      max-width: 240px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(90, 10, 10, 0.14);
+      background: #fff8dc;
+      padding: 2px 6px;
+    }
+    .brand-fallback-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 54px;
+      padding: 0 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #5a0a0a, #8c1515);
+      color: #fff8dc;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 4px 12px rgba(90, 10, 10, 0.18);
     }
     h2 { margin: 0; color: #1a73e8; font-size: 20px; }
     .status-pill {
@@ -49,23 +78,88 @@
       border-radius: 10px;
       background: #f8fbff;
       margin-bottom: 14px;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .copies-bar {
+    .upload-box.drag-over {
+      background: #e8f0fe;
+      border-color: #137333;
+    }
+    .upload-actions {
       display: flex;
       justify-content: center;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
+    }
+    .top-options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      background: #f8f9fa;
+      padding: 12px;
+      border-radius: 8px;
       margin-bottom: 14px;
+      font-size: 13px;
       font-weight: 600;
     }
-    .copies-bar input[type="number"] {
-      width: 65px;
-      padding: 6px;
+    .top-options input[type="number"] {
+      width: 58px;
+      padding: 5px 8px;
       border: 1px solid #9aa0a6;
       border-radius: 6px;
-      font-size: 15px;
+      font-size: 13px;
+      background: #fff;
       text-align: center;
     }
+    .auto-badge {
+      background: #e6f4ea;
+      color: #137333;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .per-file-tag {
+      background: #e8f0fe;
+      color: #174ea6;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .clean-check-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #dadce0;
+      cursor: pointer;
+    }
+    .clean-check-wrap input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #188038;
+      cursor: pointer;
+    }
+
+    .nav-banner {
+      display: none;
+      background: #e8f0fe;
+      color: #174ea6;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-btns { display: flex; gap: 8px; align-items: center; }
 
     .stage-wrap {
       position: relative;
@@ -74,7 +168,7 @@
       border-radius: 8px;
       overflow: hidden;
       display: none;
-      margin-top: 10px;
+      margin-top: 8px;
       touch-action: none;
     }
     #stageCanvas {
@@ -84,7 +178,7 @@
       cursor: crosshair;
     }
 
-    .controls, .sliders {
+    .controls {
       margin-top: 14px;
       display: flex;
       flex-wrap: wrap;
@@ -92,69 +186,76 @@
       align-items: center;
       justify-content: space-between;
     }
-    .sliders {
-      background: #f8f9fa;
-      padding: 12px;
-      border-radius: 8px;
-      justify-content: center;
-      gap: 20px;
-    }
+    .controls-left { display: flex; flex-wrap: wrap; gap: 8px; }
     button {
       background-color: #1a73e8;
       color: white;
       border: none;
-      padding: 11px 16px;
+      padding: 10px 14px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
     }
     button:hover { background-color: #1558b0; }
     button.secondary { background-color: #5f6368; }
     button.success { background-color: #188038; }
+    button.success:hover { background-color: #137333; }
+    button.warning { background-color: #e37400; }
+    button.warning:hover { background-color: #b06000; }
     button.danger { background-color: #c5221f; padding: 7px 12px; font-size: 13px; }
     button:disabled { background-color: #ccc; cursor: not-allowed; }
 
-    .preview-box {
-      margin-top: 18px;
-      padding-top: 16px;
-      border-top: 1px solid #e0e0e0;
-      display: none;
-    }
-    .preview-box canvas {
-      max-width: 100%;
-      max-height: 400px;
-      border: 1px solid #aaa;
-      display: block;
-      margin: 12px auto;
-      background: #fff;
-    }
     .pages-section {
       margin-top: 24px;
-      padding-top: 18px;
-      border-top: 2px solid #1a73e8;
+      padding-top: 12px;
     }
     .pages-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
       gap: 12px;
       margin-top: 12px;
     }
     .page-card {
-      border: 1px solid #dadce0;
       border-radius: 8px;
       padding: 10px;
       background: #fafafa;
       text-align: center;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
     }
     .page-card img {
       width: 100%;
-      height: 155px;
+      height: 165px;
       object-fit: contain;
       background: #fff;
-      border: 1px solid #eee;
       margin: 6px auto 8px;
+      cursor: pointer;
     }
+    .page-card select {
+      width: 100%;
+      padding: 4px 6px;
+      font-size: 12px;
+      border: 1px solid #bdc1c6;
+      border-radius: 5px;
+      margin-bottom: 6px;
+      background: #fff;
+    }
+    .page-tone-box {
+      background: #f1f3f4;
+      border-radius: 6px;
+      padding: 6px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      text-align: left;
+    }
+    .page-tone-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .page-tone-row input[type="range"] { width: 105px; }
     .page-meta {
       display: flex;
       gap: 6px;
@@ -169,35 +270,116 @@
       border: 1px solid #bdc1c6;
       border-radius: 4px;
     }
-    .page-actions { display: flex; gap: 6px; justify-content: center; }
+    .page-actions { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
     .page-actions button.small { padding: 5px 8px; font-size: 12px; background: #3c4043; }
+
     .final-print-bar {
       margin-top: 20px;
       text-align: center;
       padding: 16px;
       background: #e6f4ea;
-      border: 1px solid #a8dab5;
       border-radius: 10px;
     }
     .final-print-bar button.big-print { font-size: 17px; padding: 14px 32px; background-color: #188038; }
-    .note { margin-top: 10px; font-size: 13px; color: #444; }
+
+    .review-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 2000;
+      padding: 16px;
+      overflow-y: auto;
+    }
+    .review-box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 10;
+    }
+    .review-scroll-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+    }
+    .review-sheet-card {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8f9fa;
+      text-align: center;
+    }
+    .review-sheet-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin: 8px 0 10px;
+    }
+    .review-sheet-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
   </style>
 </head>
 <body>
 
   <div class="card">
     <div class="header-bar">
-      <h2>ಶ್ರೀವೀರ ಪ್ರಿಂಟರ್ಸ್ - ಸ್ಕ್ಯಾನ್ & ಪ್ರಿಂಟ್</h2>
-      <span class="status-pill" id="statusPill">OpenCV ಲೋಡ್ ಆಗುತ್ತಿದೆ...</span>
+      <div class="brand-wrap">
+        <img
+          id="shopLogoImg"
+          src="shop-logo.png"
+          alt="ಶ್ರೀವೀರ ಪ್ರಿಂಟರ್ಸ್ ಮೂಡಲಗಿ"
+          class="brand-logo"
+        />
+        <span id="shopLogoFallback" class="brand-fallback-badge" style="display:none;">ಶ್ರೀವೀರ ಪ್ರಿಂಟರ್ಸ್</span>
+        <h2>ಶ್ರೀವೀರ ಪ್ರಿಂಟರ್ಸ್ - ಸ್ಕ್ಯಾನ್ & ಪ್ರಿಂಟ್</h2>
+      </div>
+      <span class="status-pill" id="statusPill" style="display:none;"></span>
     </div>
 
-    <div class="upload-box">
-      <div style="margin-bottom:8px; font-weight:600; color:#174ea6;">ಫೋಟೋ ತೆಗೆಯಿರಿ ಅಥವಾ ಗ್ಯಾಲರಿ/ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಿ (4-Corner Auto Crop & Straighten)</div>
-      <input type="file" id="fileInput" accept="image/*" />
+    <div class="upload-box" id="uploadBox">
+      <div class="upload-actions">
+        <input type="file" id="fileInput" accept="image/*" multiple />
+        <button type="button" class="secondary" onclick="pasteFromClipboard()">📋 ಪೇಸ್ಟ್ ಮಾಡಿ (Ctrl+V)</button>
+      </div>
     </div>
 
-    <div class="copies-bar">
-      <label>ಪ್ರತಿಗಳು (Copies): <input type="number" id="globalCopies" min="1" value="1"></label>
+    <div class="top-options">
+      <span class="auto-badge">✨ Auto: ID Card / ಪೂರ್ತಿ ಆಧಾರ್ / A4</span>
+      <span class="per-file-tag" id="activeToneLabel">Tone</span>
+      <label class="clean-check-wrap"><input type="checkbox" id="autoCleanCheck"> Auto Clean (ಸ್ವಚ್ಛ)</label>
+      <label>ಪ್ರತಿಗಳು: <input type="number" id="globalCopies" min="1" value="1"></label>
+      <label>ಬ್ರೈಟ್‌ನೆಸ್: <input type="range" id="bright" min="60" max="170" value="106"></label>
+      <label>ಕಾಂಟ್ರಾಸ್ಟ್: <input type="range" id="contrast" min="60" max="240" value="155"></label>
+      <label><input type="checkbox" id="bwMode"> ಬ್ಲ್ಯಾಕ್ & ವೈಟ್ (Xerox)</label>
+    </div>
+
+    <div class="nav-banner" id="navBanner">
+      <span id="navLabel">ಫೈಲ್ 1 / 1</span>
+      <div class="nav-btns">
+        <button class="secondary" id="prevFileBtn" onclick="navigateFile(-1)">⬅️ ಹಿಂದಿನ ಫೈಲ್</button>
+        <button class="secondary" id="nextFileBtn" onclick="navigateFile(1)">ಮುಂದಿನ ಫೈಲ್ ➡️</button>
+      </div>
     </div>
 
     <div class="stage-wrap" id="stageWrap">
@@ -205,38 +387,43 @@
     </div>
 
     <div class="controls">
-      <div>
+      <div class="controls-left">
         <button class="secondary" onclick="rotateSource(-90)" id="rotLeftBtn" disabled>↺ ಎಡಕ್ಕೆ</button>
         <button class="secondary" onclick="rotateSource(90)" id="rotRightBtn" disabled>↻ ಬಲಕ್ಕೆ</button>
-        <button class="secondary" onclick="autoDetectCorners()" id="autoBtn" disabled>✨ Auto 4-Corner</button>
+        <button class="secondary" onclick="autoDetectCurrentFile()" id="autoOneBtn" disabled>✨ ಈ ಫೈಲ್ Auto Crop</button>
+        <button class="secondary" onclick="selectFullCurrentFile()" id="fullOneBtn" disabled>🖼️ ಈ ಫೈಲ್ ಪೂರ್ತಿ ಆಯ್ಕೆ</button>
       </div>
-      <button id="warpBtn" disabled onclick="applyPerspectiveCrop()">✂️ ನೇರ ಮಾಡಿ ಕ್ರಾಪ್</button>
-    </div>
-
-    <div class="preview-box" id="previewBox">
-      <h3 style="text-align:center; margin:0; font-size:16px;">ನೇರವಾದ (Deskewed) ಪುಟದ ಅಡ್ಜಸ್ಟ್‌ಮೆಂಟ್</h3>
-      <div class="sliders">
-        <label>ಬ್ರೈಟ್‌ನೆಸ್: <input type="range" id="bright" min="60" max="170" value="108"></label>
-        <label>ಕಾಂಟ್ರಾಸ್ಟ್: <input type="range" id="contrast" min="60" max="240" value="145"></label>
-        <label><input type="checkbox" id="bwMode" checked> ಬ್ಲ್ಯಾಕ್ & ವೈಟ್ (Xerox)</label>
-      </div>
-      <canvas id="finalCanvas"></canvas>
-      <div style="text-align:center; margin-top:10px;">
-        <button class="success" onclick="addPageToList()">➕ ಈ ಪುಟವನ್ನು ಸೇರಿಸಿ</button>
-      </div>
+      <button class="success" id="batchCropAddBtn" disabled onclick="cropAllAndAddPages()">✂️➕ ಎಲ್ಲವನ್ನೂ ಕ್ರಾಪ್ ಮಾಡಿ ಪುಟ ಸೇರಿಸಿ</button>
     </div>
 
     <div class="pages-section">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <h3 style="margin:0;">ಸೇರಿಸಿದ ಪುಟಗಳು (<span id="pageCount">0</span>)</h3>
-        <button class="danger" id="clearBtn" disabled onclick="clearAllPages()">🗑️ ಎಲ್ಲಾ ತೆಗೆಯಿರಿ</button>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="secondary" onclick="autoPairPages()">🔗 Auto Pair (ID/ಹೆಸರು)</button>
+          <button class="secondary" id="reviewBtn" disabled onclick="openReviewModal()">👁️ A4 ವೀಕ್ಷಿಸಿ (Review)</button>
+          <button class="danger" id="clearBtn" disabled onclick="clearAllPages()">🗑️ ಎಲ್ಲಾ ತೆಗೆಯಿರಿ</button>
+        </div>
       </div>
 
       <div class="pages-grid" id="pagesGrid"></div>
 
       <div class="final-print-bar">
         <button class="big-print" id="sendPrintBtn" disabled onclick="sendToShopPrinter()">🖨️ ಪ್ರಿಂಟ್‌ಗೆ ಕಳುಹಿಸಿ</button>
-        <div class="note">5 ನಿಮಿಷದಲ್ಲಿ ಅನುಮತಿ ನೀಡದಿದ್ದರೆ ಫೈಲ್ ತಾನಾಗಿಯೇ ರದ್ದಾಗಿ Supabase ನಿಂದ ಅಳಿಸಲ್ಪಡುತ್ತದೆ.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="review-modal" id="reviewModal">
+    <div class="review-box">
+      <div class="review-header">
+        <h3 style="margin:0; color:#1a73e8;">A4 ಫಾರ್ಮೆಟ್ ವೀಕ್ಷಣೆ</h3>
+        <button class="secondary" onclick="closeReviewModal()">ಮುಚ್ಚಿ</button>
+      </div>
+      <div class="review-scroll-list" id="reviewScrollList"></div>
+      <div style="margin-top:20px; text-align:right; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
+        <button class="secondary" onclick="closeReviewModal()">ಹಿಂತಿರುಗಿ (ತಿದ್ದುಪಡಿ)</button>
+        <button class="success" onclick="confirmAndPrintFromReview()">✅ ಸರಿ ಇದೆ — ಪ್ರಿಂಟ್‌ಗೆ ಕಳುಹಿಸಿ</button>
       </div>
     </div>
   </div>
@@ -253,132 +440,381 @@
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+    // Logo loader with automatic filename fallback
+    const shopLogoImg = document.getElementById('shopLogoImg');
+    const shopLogoFallback = document.getElementById('shopLogoFallback');
+    const logoCandidates = ['shop-logo.png', 'shop-logo.jpg', 'shop-logo.jpeg', 'logo.png', 'logo.jpg'];
+    let logoTryIdx = 0;
+    shopLogoImg.addEventListener('error', () => {
+      logoTryIdx += 1;
+      if (logoTryIdx < logoCandidates.length) {
+        shopLogoImg.src = logoCandidates[logoTryIdx];
+      } else {
+        shopLogoImg.style.display = 'none';
+        shopLogoFallback.style.display = 'inline-flex';
+      }
+    });
+
     const statusPill = document.getElementById('statusPill');
+    const uploadBox = document.getElementById('uploadBox');
     const fileInput = document.getElementById('fileInput');
+    const activeToneLabel = document.getElementById('activeToneLabel');
+    const autoCleanCheck = document.getElementById('autoCleanCheck');
+    const navBanner = document.getElementById('navBanner');
+    const navLabel = document.getElementById('navLabel');
+    const prevFileBtn = document.getElementById('prevFileBtn');
+    const nextFileBtn = document.getElementById('nextFileBtn');
     const stageWrap = document.getElementById('stageWrap');
     const stageCanvas = document.getElementById('stageCanvas');
     const sCtx = stageCanvas.getContext('2d');
-    const previewBox = document.getElementById('previewBox');
-    const finalCanvas = document.getElementById('finalCanvas');
-    const fCtx = finalCanvas.getContext('2d');
     const brightInput = document.getElementById('bright');
     const contrastInput = document.getElementById('contrast');
     const bwMode = document.getElementById('bwMode');
     const globalCopiesInput = document.getElementById('globalCopies');
     const pagesGrid = document.getElementById('pagesGrid');
     const pageCountEl = document.getElementById('pageCount');
+    const reviewBtn = document.getElementById('reviewBtn');
     const clearBtn = document.getElementById('clearBtn');
     const sendPrintBtn = document.getElementById('sendPrintBtn');
+    const reviewModal = document.getElementById('reviewModal');
+    const reviewScrollList = document.getElementById('reviewScrollList');
 
     let cvReady = false;
+    let batchItems = [];
+    let currentIndex = -1;
+    let editingPageIndex = -1;
     let sourceCanvas = document.createElement('canvas');
-    let corners = [];
-    let activeCorner = -1;
+    let previewCanvas = document.createElement('canvas');
+    let activePoint = -1;
     let pointerNorm = null;
-    let warpedCanvasRaw = null;
     let pages = [];
-    let currentImg = null;
-    let currentRot = 0;
 
     function setStatus(text, type = '') {
+      if (!text) { statusPill.style.display = 'none'; return; }
       statusPill.textContent = text;
       statusPill.className = 'status-pill ' + type;
+      statusPill.style.display = 'inline-block';
     }
 
+    const cvStartTime = Date.now();
     const cvWaiter = setInterval(() => {
       if (window.cv && typeof cv.Mat === 'function') {
         cvReady = true;
         clearInterval(cvWaiter);
-        setStatus('ಸಿದ್ಧವಾಗಿದೆ (Auto 4-Corner)', 'success');
-        if (currentImg && corners.length === 4) {
-          window.autoDetectCorners();
+        if (batchItems[currentIndex]) rebuildLivePreview();
+      } else if (Date.now() - cvStartTime > 6000) {
+        clearInterval(cvWaiter);
+      }
+    }, 250);
+
+    function orderPoints(pts) {
+      const bySum = [...pts].sort((a, b) => (a.x + a.y) - (b.x + b.y));
+      const tl = bySum[0], br = bySum[3];
+      const rem = [bySum[1], bySum[2]].sort((a, b) => (a.y - a.x) - (b.y - b.x));
+      return [tl, rem[0], br, rem[1]];
+    }
+
+    function quadToEightPoints(q) {
+      const [tl, tr, br, bl] = orderPoints(q);
+      return [
+        tl, { x: (tl.x + tr.x) / 2, y: (tl.y + tr.y) / 2 },
+        tr, { x: (tr.x + br.x) / 2, y: (tr.y + br.y) / 2 },
+        br, { x: (br.x + bl.x) / 2, y: (br.y + bl.y) / 2 },
+        bl, { x: (tl.x + bl.x) / 2, y: (tl.y + bl.y) / 2 }
+      ];
+    }
+
+    function fullFrameQuad() {
+      return [{ x: 0.01, y: 0.01 }, { x: 0.99, y: 0.01 }, { x: 0.99, y: 0.99 }, { x: 0.01, y: 0.99 }];
+    }
+    function fullFrameEightPoints() { return quadToEightPoints(fullFrameQuad()); }
+    function eightPointsToQuad(pts) {
+      if (!pts || pts.length < 4) return fullFrameQuad();
+      if (pts.length === 4) return orderPoints(pts);
+      return [pts[0], pts[2], pts[4], pts[6]];
+    }
+    function syncMidPoints(pts) {
+      pts[1] = { x: (pts[0].x + pts[2].x) / 2, y: (pts[0].y + pts[2].y) / 2 };
+      pts[3] = { x: (pts[2].x + pts[4].x) / 2, y: (pts[2].y + pts[4].y) / 2 };
+      pts[5] = { x: (pts[4].x + pts[6].x) / 2, y: (pts[4].y + pts[6].y) / 2 };
+      pts[7] = { x: (pts[0].x + pts[6].x) / 2, y: (pts[0].y + pts[6].y) / 2 };
+    }
+
+    function renderImageToCanvas(img, rotDeg, targetCanvas) {
+      const swap = Math.abs(rotDeg % 180) === 90;
+      targetCanvas.width = swap ? img.naturalHeight : img.naturalWidth;
+      targetCanvas.height = swap ? img.naturalWidth : img.naturalHeight;
+      const ctx = targetCanvas.getContext('2d');
+      ctx.save();
+      ctx.translate(targetCanvas.width / 2, targetCanvas.height / 2);
+      ctx.rotate((rotDeg * Math.PI) / 180);
+      ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+      ctx.restore();
+    }
+
+    function cleanDocumentCanvas(canvas, enabled = false) {
+      const out = document.createElement('canvas');
+      out.width = canvas.width;
+      out.height = canvas.height;
+      if (!enabled || !canvas.width || !canvas.height) {
+        out.getContext('2d').drawImage(canvas, 0, 0);
+        return out;
+      }
+
+      if (cvReady && canvas.width * canvas.height < 5200000) {
+        const mats = [];
+        const track = (m) => { mats.push(m); return m; };
+        try {
+          const src = track(cv.imread(canvas));
+          const bgr = track(new cv.Mat());
+          cv.cvtColor(src, bgr, cv.COLOR_RGBA2BGR);
+
+          const channels = track(new cv.MatVector());
+          cv.split(bgr, channels);
+
+          const kSize = Math.max(41, (Math.round(Math.min(canvas.width, canvas.height) / 10) | 1));
+          const cleanedChannels = track(new cv.MatVector());
+
+          for (let c = 0; c < 3; c++) {
+            const ch = track(channels.get(c));
+            const blur = track(new cv.Mat());
+            cv.GaussianBlur(ch, blur, new cv.Size(0, 0), 1.3);
+            const sharp = track(new cv.Mat());
+            cv.addWeighted(ch, 1.45, blur, -0.45, 0, sharp);
+
+            const bg = track(new cv.Mat());
+            cv.GaussianBlur(sharp, bg, new cv.Size(kSize, kSize), 0);
+
+            const lifted = track(new cv.Mat());
+            cv.subtract(sharp, bg, lifted);
+
+            const outCh = track(new cv.Mat());
+            cv.addWeighted(sharp, 0.72, lifted, 0.65, 58, outCh);
+            cleanedChannels.push_back(outCh);
+          }
+
+          const mergedBgr = track(new cv.Mat());
+          cv.merge(cleanedChannels, mergedBgr);
+          const mergedRgba = track(new cv.Mat());
+          cv.cvtColor(mergedBgr, mergedRgba, cv.COLOR_BGR2RGBA);
+
+          cv.imshow(out, mergedRgba);
+          return out;
+        } catch {
+          // fallback below
+        } finally {
+          mats.forEach(m => { try { if (m && !m.isDeleted()) m.delete(); } catch {} });
         }
       }
-    }, 200);
+
+      const ctx = out.getContext('2d');
+      ctx.filter = 'contrast(130%) brightness(112%) saturate(105%)';
+      ctx.drawImage(canvas, 0, 0);
+      return out;
+    }
+
+    function rebuildLivePreview() {
+      const item = batchItems[currentIndex];
+      if (!item || !sourceCanvas.width) return;
+
+      const isCleanOn = !!item.cleanDoc;
+      if (isCleanOn) {
+        const maxSide = 1400;
+        const scale = Math.min(1, maxSide / Math.max(sourceCanvas.width, sourceCanvas.height));
+        const temp = document.createElement('canvas');
+        temp.width = Math.max(1, Math.round(sourceCanvas.width * scale));
+        temp.height = Math.max(1, Math.round(sourceCanvas.height * scale));
+        temp.getContext('2d').drawImage(sourceCanvas, 0, 0, temp.width, temp.height);
+        previewCanvas = cleanDocumentCanvas(temp, true);
+      } else {
+        previewCanvas = sourceCanvas;
+      }
+      drawStage();
+    }
+
+    function detectCornersForCanvas(canvas) {
+      const fallback = fullFrameEightPoints();
+      if (!cvReady || !canvas.width) return fallback;
+      const mats = [];
+      const track = (m) => { mats.push(m); return m; };
+      try {
+        const workW = 540, scale = workW / canvas.width;
+        const workH = Math.max(1, Math.round(canvas.height * scale));
+        const workCanvas = document.createElement('canvas');
+        workCanvas.width = workW; workCanvas.height = workH;
+        workCanvas.getContext('2d').drawImage(canvas, 0, 0, workW, workH);
+
+        const src = track(cv.imread(workCanvas));
+        const gray = track(new cv.Mat());
+        const blur = track(new cv.Mat());
+        cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
+        cv.GaussianBlur(gray, blur, new cv.Size(7, 7), 0);
+
+        const imgArea = workW * workH;
+        let bestQuad = null, bestScore = 0;
+
+        for (const th of [195, 175, 155]) {
+          const mask = track(new cv.Mat());
+          cv.threshold(blur, mask, th, 255, cv.THRESH_BINARY);
+          const kOpen = track(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(15, 15)));
+          const kClose = track(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(25, 25)));
+          cv.morphologyEx(mask, mask, cv.MORPH_OPEN, kOpen);
+          cv.morphologyEx(mask, mask, cv.MORPH_CLOSE, kClose);
+
+          const contours = track(new cv.MatVector());
+          const hierarchy = track(new cv.Mat());
+          cv.findContours(mask, contours, hierarchy, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE);
+
+          for (let i = 0; i < contours.size(); i++) {
+            const cnt = contours.get(i);
+            const area = cv.contourArea(cnt);
+            if (area < imgArea * 0.06 || area > imgArea * 0.88) continue;
+            const rect = cv.minAreaRect(cnt);
+            const box = orderPoints(cv.RotatedRect.points(rect).map(p => ({
+              x: Math.max(0.01, Math.min(0.99, p.x / workW)),
+              y: Math.max(0.01, Math.min(0.99, p.y / workH))
+            })));
+            const xs = box.map(p => p.x), ys = box.map(p => p.y);
+            if (Math.max(...xs) - Math.min(...xs) > 0.96 && Math.max(...ys) - Math.min(...ys) > 0.96) continue;
+            const score = area * (1.15 - Math.max(0, (area / imgArea) - 0.55));
+            if (score > bestScore) { bestScore = score; bestQuad = box; }
+          }
+          if (bestQuad) break;
+        }
+
+        if (bestQuad) {
+          const cx = (bestQuad[0].x + bestQuad[1].x + bestQuad[2].x + bestQuad[3].x) / 4;
+          const cy = (bestQuad[0].y + bestQuad[1].y + bestQuad[2].y + bestQuad[3].y) / 4;
+          const expanded = bestQuad.map(p => ({
+            x: Math.max(0.01, Math.min(0.99, cx + (p.x - cx) * 1.03)),
+            y: Math.max(0.01, Math.min(0.99, cy + (p.y - cy) * 1.03))
+          }));
+          return quadToEightPoints(expanded);
+        }
+        return fallback;
+      } catch {
+        return fallback;
+      } finally {
+        mats.forEach(m => { try { if (m && !m.isDeleted()) m.delete(); } catch {} });
+      }
+    }
 
     function drawLoupe(normPt) {
-      const size = 116;
-      const zoom = 2.6;
-      const lx = stageCanvas.width - size - 14;
-      const ly = 14;
-
+      const baseCanvas = previewCanvas.width ? previewCanvas : sourceCanvas;
+      const size = 116, zoom = 2.6, lx = stageCanvas.width - size - 14, ly = 14;
       sCtx.save();
+      sCtx.beginPath(); sCtx.arc(lx + size / 2, ly + size / 2, size / 2, 0, Math.PI * 2); sCtx.clip();
+      const sx = normPt.x * baseCanvas.width, sy = normPt.y * baseCanvas.height;
+      const sw = (size / zoom) * (baseCanvas.width / stageCanvas.width);
+      const sh = (size / zoom) * (baseCanvas.height / stageCanvas.height);
+      sCtx.drawImage(baseCanvas, sx - sw / 2, sy - sh / 2, sw, sh, lx, ly, size, size);
+      sCtx.strokeStyle = '#ffeb3b'; sCtx.lineWidth = 1.5;
       sCtx.beginPath();
-      sCtx.arc(lx + size / 2, ly + size / 2, size / 2, 0, Math.PI * 2);
-      sCtx.clip();
-
-      const sx = normPt.x * sourceCanvas.width;
-      const sy = normPt.y * sourceCanvas.height;
-      const sw = (size / zoom) * (sourceCanvas.width / stageCanvas.width);
-      const sh = (size / zoom) * (sourceCanvas.height / stageCanvas.height);
-
-      sCtx.drawImage(sourceCanvas, sx - sw / 2, sy - sh / 2, sw, sh, lx, ly, size, size);
-
-      sCtx.strokeStyle = '#ffeb3b';
-      sCtx.lineWidth = 1.5;
-      sCtx.beginPath();
-      sCtx.moveTo(lx + size / 2 - 12, ly + size / 2);
-      sCtx.lineTo(lx + size / 2 + 12, ly + size / 2);
-      sCtx.moveTo(lx + size / 2, ly + size / 2 - 12);
-      sCtx.lineTo(lx + size / 2, ly + size / 2 + 12);
-      sCtx.stroke();
-      sCtx.restore();
-
-      sCtx.beginPath();
-      sCtx.arc(lx + size / 2, ly + size / 2, size / 2, 0, Math.PI * 2);
-      sCtx.strokeStyle = '#00e676';
-      sCtx.lineWidth = 3;
-      sCtx.stroke();
+      sCtx.moveTo(lx + size / 2 - 12, ly + size / 2); sCtx.lineTo(lx + size / 2 + 12, ly + size / 2);
+      sCtx.moveTo(lx + size / 2, ly + size / 2 - 12); sCtx.lineTo(lx + size / 2, ly + size / 2 + 12);
+      sCtx.stroke(); sCtx.restore();
+      sCtx.beginPath(); sCtx.arc(lx + size / 2, ly + size / 2, size / 2, 0, Math.PI * 2);
+      sCtx.strokeStyle = '#00e676'; sCtx.lineWidth = 3; sCtx.stroke();
     }
 
     function drawStage() {
-      if (!sourceCanvas.width || !sourceCanvas.height) return;
-      const maxW = Math.min(860, stageWrap.clientWidth || 860);
-      const scale = maxW / sourceCanvas.width;
-      stageCanvas.width = maxW;
-      stageCanvas.height = Math.round(sourceCanvas.height * scale);
-
+      const item = batchItems[currentIndex];
+      const baseCanvas = previewCanvas.width ? previewCanvas : sourceCanvas;
+      if (!item || !baseCanvas.width) return;
+      const maxW = Math.min(900, stageWrap.clientWidth || 900);
+      const scale = maxW / baseCanvas.width;
+      stageCanvas.width = maxW; stageCanvas.height = Math.round(baseCanvas.height * scale);
       sCtx.clearRect(0, 0, stageCanvas.width, stageCanvas.height);
-      sCtx.drawImage(sourceCanvas, 0, 0, stageCanvas.width, stageCanvas.height);
+      sCtx.save();
+      sCtx.filter = `brightness(${item.bright}%) contrast(${item.contrast}%) ${item.bw ? 'grayscale(100%)' : 'grayscale(0%)'}`;
+      sCtx.drawImage(baseCanvas, 0, 0, stageCanvas.width, stageCanvas.height);
+      sCtx.restore();
 
-      if (corners.length === 4) {
-        const pts = corners.map(p => ({ x: p.x * stageCanvas.width, y: p.y * stageCanvas.height }));
+      const pts = item.corners.map(p => ({ x: p.x * stageCanvas.width, y: p.y * stageCanvas.height }));
+      sCtx.save();
+      sCtx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+      sCtx.beginPath();
+      sCtx.rect(0, 0, stageCanvas.width, stageCanvas.height);
+      sCtx.moveTo(pts[0].x, pts[0].y);
+      for (let i = pts.length - 1; i >= 1; i--) sCtx.lineTo(pts[i].x, pts[i].y);
+      sCtx.closePath(); sCtx.fill('evenodd');
 
-        sCtx.save();
-        sCtx.fillStyle = 'rgba(0, 0, 0, 0.45)';
-        sCtx.beginPath();
-        sCtx.rect(0, 0, stageCanvas.width, stageCanvas.height);
-        sCtx.moveTo(pts[0].x, pts[0].y);
-        sCtx.lineTo(pts[3].x, pts[3].y);
-        sCtx.lineTo(pts[2].x, pts[2].y);
-        sCtx.lineTo(pts[1].x, pts[1].y);
-        sCtx.closePath();
-        sCtx.fill('evenodd');
+      sCtx.strokeStyle = '#00e676'; sCtx.lineWidth = 3;
+      sCtx.beginPath(); sCtx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) sCtx.lineTo(pts[i].x, pts[i].y);
+      sCtx.closePath(); sCtx.stroke();
 
-        sCtx.strokeStyle = '#00e676';
-        sCtx.lineWidth = 3;
-        sCtx.beginPath();
-        sCtx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < 4; i++) sCtx.lineTo(pts[i].x, pts[i].y);
-        sCtx.closePath();
-        sCtx.stroke();
+      pts.forEach((pt, idx) => {
+        const isMid = (idx % 2 === 1);
+        sCtx.fillStyle = idx === activePoint ? '#ffeb3b' : (isMid ? '#00e676' : '#1a73e8');
+        sCtx.beginPath(); sCtx.arc(pt.x, pt.y, isMid ? 9 : 12, 0, Math.PI * 2); sCtx.fill();
+        sCtx.lineWidth = 2.5; sCtx.strokeStyle = '#fff'; sCtx.stroke();
+      });
+      sCtx.restore();
+      if (activePoint >= 0 && pointerNorm) drawLoupe(pointerNorm);
+    }
 
-        pts.forEach((pt, idx) => {
-          sCtx.fillStyle = idx === activeCorner ? '#ffeb3b' : '#1a73e8';
-          sCtx.beginPath();
-          sCtx.arc(pt.x, pt.y, 12, 0, Math.PI * 2);
-          sCtx.fill();
-          sCtx.lineWidth = 2.5;
-          sCtx.strokeStyle = '#fff';
-          sCtx.stroke();
-        });
-        sCtx.restore();
+    function syncToneControlsFromItem(item) {
+      if (!item) return;
+      brightInput.value = item.bright ?? 106;
+      contrastInput.value = item.contrast ?? 155;
+      bwMode.checked = !!item.bw;
+      autoCleanCheck.checked = !!item.cleanDoc;
+      activeToneLabel.textContent = `Tone: ${item.name}`;
+    }
 
-        if (activeCorner >= 0 && pointerNorm) {
-          drawLoupe(pointerNorm);
-        }
+    function onToneControlChange() {
+      const item = batchItems[currentIndex];
+      if (!item) return;
+
+      const prevClean = !!item.cleanDoc;
+      const newClean = !!autoCleanCheck.checked;
+
+      item.bright = parseInt(brightInput.value, 10) || 106;
+      item.contrast = parseInt(contrastInput.value, 10) || 155;
+      item.bw = !!bwMode.checked;
+      item.cleanDoc = newClean;
+
+      if (prevClean !== newClean) {
+        rebuildLivePreview();
+      } else {
+        drawStage();
       }
     }
+    brightInput.addEventListener('input', onToneControlChange);
+    contrastInput.addEventListener('input', onToneControlChange);
+    bwMode.addEventListener('change', onToneControlChange);
+    autoCleanCheck.addEventListener('change', onToneControlChange);
+
+    function setStageButtonsEnabled(enabled) {
+      document.getElementById('rotLeftBtn').disabled = !enabled;
+      document.getElementById('rotRightBtn').disabled = !enabled;
+      document.getElementById('autoOneBtn').disabled = !enabled;
+      document.getElementById('fullOneBtn').disabled = !enabled;
+      document.getElementById('batchCropAddBtn').disabled = !enabled;
+    }
+
+    function selectBatchItem(idx) {
+      if (idx < 0 || idx >= batchItems.length) return;
+      currentIndex = idx;
+      const item = batchItems[currentIndex];
+      renderImageToCanvas(item.img, item.rot, sourceCanvas);
+      syncToneControlsFromItem(item);
+      stageWrap.style.display = 'block'; navBanner.style.display = 'flex';
+      if (editingPageIndex >= 0) {
+        navLabel.textContent = `ಮರು ತಿದ್ದುಪಡಿ — ಫೈಲ್ ${editingPageIndex + 1} (${item.name})`;
+        prevFileBtn.disabled = true; nextFileBtn.disabled = true;
+        document.getElementById('batchCropAddBtn').textContent = '✅ ಈ ಪುಟವನ್ನು ನವೀಕರಿಸಿ (Update)';
+      } else {
+        navLabel.textContent = `ಫೈಲ್ ${currentIndex + 1} / ${batchItems.length} — ${item.name}`;
+        prevFileBtn.disabled = currentIndex === 0; nextFileBtn.disabled = currentIndex === batchItems.length - 1;
+        document.getElementById('batchCropAddBtn').textContent = '✂️➕ ಎಲ್ಲವನ್ನೂ ಕ್ರಾಪ್ ಮಾಡಿ ಪುಟ ಸೇರಿಸಿ';
+      }
+      setStageButtonsEnabled(true);
+      rebuildLivePreview();
+    }
+
+    window.navigateFile = (delta) => selectBatchItem(currentIndex + delta);
 
     function getPointerPos(e) {
       const rect = stageCanvas.getBoundingClientRect();
@@ -391,32 +827,41 @@
     }
 
     function onPointerDown(e) {
-      if (corners.length !== 4) return;
+      const item = batchItems[currentIndex];
+      if (!item) return;
       const pos = getPointerPos(e);
       let bestIdx = -1, bestDist = 0.08;
-      corners.forEach((c, i) => {
+      item.corners.forEach((c, i) => {
         const d = Math.hypot(c.x - pos.x, c.y - pos.y);
         if (d < bestDist) { bestDist = d; bestIdx = i; }
       });
-      activeCorner = bestIdx;
-      pointerNorm = bestIdx >= 0 ? pos : null;
-      drawStage();
+      activePoint = bestIdx; pointerNorm = bestIdx >= 0 ? pos : null; drawStage();
     }
 
     function onPointerMove(e) {
-      if (activeCorner < 0) return;
+      if (activePoint < 0) return;
       e.preventDefault();
       const pos = getPointerPos(e);
-      corners[activeCorner] = pos;
-      pointerNorm = pos;
-      drawStage();
+      const pts = batchItems[currentIndex].corners;
+      if (activePoint === 1) {
+        const dy = pos.y - (pts[0].y + pts[2].y) / 2;
+        pts[0].y = Math.max(0, Math.min(1, pts[0].y + dy)); pts[2].y = Math.max(0, Math.min(1, pts[2].y + dy));
+      } else if (activePoint === 3) {
+        const dx = pos.x - (pts[2].x + pts[4].x) / 2;
+        pts[2].x = Math.max(0, Math.min(1, pts[2].x + dx)); pts[4].x = Math.max(0, Math.min(1, pts[4].x + dx));
+      } else if (activePoint === 5) {
+        const dy = pos.y - (pts[4].y + pts[6].y) / 2;
+        pts[4].y = Math.max(0, Math.min(1, pts[4].y + dy)); pts[6].y = Math.max(0, Math.min(1, pts[6].y + dy));
+      } else if (activePoint === 7) {
+        const dx = pos.x - (pts[0].x + pts[6].x) / 2;
+        pts[0].x = Math.max(0, Math.min(1, pts[0].x + dx)); pts[6].x = Math.max(0, Math.min(1, pts[6].x + dx));
+      } else {
+        pts[activePoint] = pos;
+      }
+      syncMidPoints(pts); pointerNorm = pos; drawStage();
     }
 
-    function onPointerUp() {
-      activeCorner = -1;
-      pointerNorm = null;
-      drawStage();
-    }
+    function onPointerUp() { activePoint = -1; pointerNorm = null; drawStage(); }
 
     stageCanvas.addEventListener('mousedown', onPointerDown);
     window.addEventListener('mousemove', onPointerMove);
@@ -425,276 +870,333 @@
     window.addEventListener('touchmove', onPointerMove, { passive: false });
     window.addEventListener('touchend', onPointerUp);
 
-    function orderPoints(pts) {
-      const bySum = [...pts].sort((a, b) => (a.x + a.y) - (b.x + b.y));
-      const tl = bySum[0];
-      const br = bySum[3];
-      const rem = [bySum[1], bySum[2]];
-      rem.sort((a, b) => (a.y - a.x) - (b.y - b.x));
-      return [tl, rem[0], br, rem[1]];
+    async function loadFilesIntoBatch(files, append = false) {
+      const imageFiles = (files || []).filter(f => f && f.type && f.type.startsWith('image/'));
+      if (!imageFiles.length) return;
+      editingPageIndex = -1;
+      setStatus('...', 'sending');
+      const defaultClean = !!autoCleanCheck.checked;
+      const loaded = await Promise.all(imageFiles.map(file => new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const temp = document.createElement('canvas');
+            renderImageToCanvas(img, 0, temp);
+            resolve({
+              name: file.name || 'pasted_image.jpg', img, rot: 0,
+              corners: detectCornersForCanvas(temp),
+              bright: 106, contrast: 155, bw: false, cleanDoc: defaultClean
+            });
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      })));
+      if (append && batchItems.length > 0) {
+        const startIdx = batchItems.length;
+        batchItems = batchItems.concat(loaded);
+        selectBatchItem(startIdx);
+      } else {
+        batchItems = loaded;
+        selectBatchItem(0);
+      }
+      setStatus('✓', 'success');
     }
 
-    window.autoDetectCorners = function () {
-      const defaultCorners = [
-        { x: 0.22, y: 0.20 },
-        { x: 0.78, y: 0.20 },
-        { x: 0.82, y: 0.82 },
-        { x: 0.18, y: 0.82 }
-      ];
-      if (!cvReady || !sourceCanvas.width) {
-        corners = defaultCorners;
-        drawStage();
-        return;
+    fileInput.addEventListener('change', async (e) => {
+      await loadFilesIntoBatch(Array.from(e.target.files || []), false);
+    });
+
+    window.addEventListener('paste', async (e) => {
+      const items = Array.from(e.clipboardData?.items || []);
+      const files = items.map(it => it.getAsFile()).filter(Boolean);
+      if (files.length > 0) {
+        e.preventDefault();
+        await loadFilesIntoBatch(files, true);
       }
+    });
 
-      const mats = [];
-      const track = (m) => { mats.push(m); return m; };
-
+    window.pasteFromClipboard = async () => {
       try {
-        const workW = 540;
-        const scale = workW / sourceCanvas.width;
-        const workH = Math.max(1, Math.round(sourceCanvas.height * scale));
-        const workCanvas = document.createElement('canvas');
-        workCanvas.width = workW;
-        workCanvas.height = workH;
-        workCanvas.getContext('2d').drawImage(sourceCanvas, 0, 0, workW, workH);
-
-        const src = track(cv.imread(workCanvas));
-        const gray = track(new cv.Mat());
-        const blur = track(new cv.Mat());
-        cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
-        cv.GaussianBlur(gray, blur, new cv.Size(7, 7), 0);
-
-        const imgArea = workW * workH;
-        let bestQuad = null;
-        let bestScore = 0;
-
-        const scoreBox = (pts) => {
-          const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
-          const minX = Math.min(...xs), maxX = Math.max(...xs);
-          const minY = Math.min(...ys), maxY = Math.max(...ys);
-          const touchesBorder = (minX < 0.02 && maxX > 0.98) || (minY < 0.02 && maxY > 0.98);
-          const area = (maxX - minX) * (maxY - minY);
-          if (touchesBorder || area < 0.08 || area > 0.90) return 0;
-          return area * (1 - Math.max(0, area - 0.55));
-        };
-
-        // 1. ಬಿಳಿ/ಹೊಳಪಿನ ಕಾಗದ-ಕಾರ್ಡ್ ಮಾಸ್ಕ್ (Otsu + Close)
-        const mask = track(new cv.Mat());
-        cv.threshold(blur, mask, 0, 255, cv.THRESH_BINARY + cv.THRESH_OTSU);
-        const kClose = track(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(21, 21)));
-        const kOpen = track(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(9, 9)));
-        cv.morphologyEx(mask, mask, cv.MORPH_CLOSE, kClose);
-        cv.morphologyEx(mask, mask, cv.MORPH_OPEN, kOpen);
-
-        const contours = track(new cv.MatVector());
-        const hierarchy = track(new cv.Mat());
-        cv.findContours(mask, contours, hierarchy, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE);
-
-        for (let i = 0; i < contours.size(); i++) {
-          const cnt = contours.get(i);
-          const cntArea = cv.contourArea(cnt);
-          if (cntArea < imgArea * 0.08) continue;
-
-          const rect = cv.minAreaRect(cnt);
-          const box = orderPoints(cv.RotatedRect.points(rect).map(p => ({
-            x: Math.max(0, Math.min(1, p.x / workW)),
-            y: Math.max(0, Math.min(1, p.y / workH))
-          })));
-          const s = scoreBox(box);
-          if (s > bestScore) { bestScore = s; bestQuad = box; }
-        }
-
-        // 2. Otsu ವಿಫಲವಾದರೆ ಒಳಗಿನ Canny 4-corner contour
-        if (!bestQuad) {
-          const edges = track(new cv.Mat());
-          const kEdge = track(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(5, 5)));
-          const eContours = track(new cv.MatVector());
-          const eHier = track(new cv.Mat());
-          cv.Canny(blur, edges, 55, 165);
-          cv.dilate(edges, edges, kEdge);
-          cv.findContours(edges, eContours, eHier, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE);
-
-          for (let i = 0; i < eContours.size(); i++) {
-            const cnt = eContours.get(i);
-            const cntArea = cv.contourArea(cnt);
-            if (cntArea < imgArea * 0.08) continue;
-            const peri = cv.arcLength(cnt, true);
-            const approx = track(new cv.Mat());
-            cv.approxPolyDP(cnt, approx, 0.03 * peri, true);
-            if (approx.rows === 4 && cv.isContourConvex(approx)) {
-              const pts = orderPoints([0, 1, 2, 3].map(r => ({
-                x: approx.data32S[r * 2] / workW,
-                y: approx.data32S[r * 2 + 1] / workH
-              })));
-              const s = scoreBox(pts);
-              if (s > bestScore) { bestScore = s; bestQuad = pts; }
-            }
+        if (!navigator.clipboard || !navigator.clipboard.read) { alert('Ctrl + V'); return; }
+        const clipItems = await navigator.clipboard.read();
+        const files = [];
+        for (const item of clipItems) {
+          const imgType = item.types.find(t => t.startsWith('image/'));
+          if (imgType) {
+            const blob = await item.getType(imgType);
+            files.push(new File([blob], `clipboard_${Date.now()}.png`, { type: imgType }));
           }
         }
-
-        if (bestQuad) {
-          corners = bestQuad;
-          setStatus('ಡಾಕ್ಯುಮೆಂಟ್ ಅಂಚು ಪತ್ತೆಯಾಗಿದೆ ✅', 'success');
-        } else {
-          corners = defaultCorners;
-          setStatus('4 ನೀಲಿ ಚುಕ್ಕೆಗಳನ್ನು ಕಾರ್ಡ್ ಮೂಲೆಗೆ ಎಳೆಯಿರಿ', '');
-        }
-      } catch (err) {
-        corners = defaultCorners;
-      } finally {
-        mats.forEach(m => { try { if (m && !m.isDeleted()) m.delete(); } catch {} });
-      }
-      drawStage();
+        if (files.length > 0) await loadFilesIntoBatch(files, true);
+      } catch { alert('Ctrl + V'); }
     };
 
-    function loadImageToSource(img, rotationDeg = 0) {
-      const swap = Math.abs(rotationDeg % 180) === 90;
-      sourceCanvas.width = swap ? img.naturalHeight : img.naturalWidth;
-      sourceCanvas.height = swap ? img.naturalWidth : img.naturalHeight;
-      const ctx = sourceCanvas.getContext('2d');
-      ctx.save();
-      ctx.translate(sourceCanvas.width / 2, sourceCanvas.height / 2);
-      ctx.rotate((rotationDeg * Math.PI) / 180);
-      ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
-      ctx.restore();
-    }
-
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          currentImg = img;
-          currentRot = 0;
-          loadImageToSource(img, 0);
-          stageWrap.style.display = 'block';
-          previewBox.style.display = 'none';
-          document.getElementById('rotLeftBtn').disabled = false;
-          document.getElementById('rotRightBtn').disabled = false;
-          document.getElementById('autoBtn').disabled = false;
-          document.getElementById('warpBtn').disabled = false;
-          window.autoDetectCorners();
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+    uploadBox.addEventListener('dragover', (e) => { e.preventDefault(); uploadBox.classList.add('drag-over'); });
+    uploadBox.addEventListener('dragleave', () => uploadBox.classList.remove('drag-over'));
+    uploadBox.addEventListener('drop', async (e) => {
+      e.preventDefault(); uploadBox.classList.remove('drag-over');
+      await loadFilesIntoBatch(Array.from(e.dataTransfer?.files || []), true);
     });
 
     window.rotateSource = (deg) => {
-      if (!currentImg) return;
-      currentRot = (currentRot + deg + 360) % 360;
-      loadImageToSource(currentImg, currentRot);
-      window.autoDetectCorners();
+      const item = batchItems[currentIndex];
+      if (!item) return;
+      item.rot = (item.rot + deg + 360) % 360;
+      renderImageToCanvas(item.img, item.rot, sourceCanvas);
+      item.corners = detectCornersForCanvas(sourceCanvas);
+      rebuildLivePreview();
     };
 
-    window.applyPerspectiveCrop = function () {
-      if (!sourceCanvas.width || corners.length !== 4) return;
-      const ordered = orderPoints(corners);
-      const srcPts = ordered.map(p => ({ x: p.x * sourceCanvas.width, y: p.y * sourceCanvas.height }));
+    window.selectFullCurrentFile = () => {
+      const item = batchItems[currentIndex];
+      if (!item) return;
+      item.corners = fullFrameEightPoints(); drawStage();
+    };
+
+    window.autoDetectCurrentFile = () => {
+      const item = batchItems[currentIndex];
+      if (!item) return;
+      renderImageToCanvas(item.img, item.rot, sourceCanvas);
+      item.corners = detectCornersForCanvas(sourceCanvas); drawStage();
+    };
+
+    function extractPairKey(name) {
+      const clean = (name || '').toLowerCase().replace(/\.[a-z0-9]+$/i, '');
+      const nums = clean.match(/\d{4,12}/);
+      if (nums) return nums[0];
+      const base = clean.replace(/(front|back|side1|side2|f|b|top|bottom|left|right|[-_ ]?\d)$/g, '').trim();
+      return base || clean;
+    }
+
+    function autoDetectFormat(name, width, height) {
+      const lower = (name || '').toLowerCase();
+      if (lower.includes('photo') || lower.includes('img_') || lower.includes('pic') || lower.includes('wedding') || lower.includes('passport')) {
+        return 'normal_a4';
+      }
+      if (lower.includes('aadhaar') || lower.includes('aadhar') || lower.includes('full_aadhaar')) return 'full_aadhaar';
+      if (lower.includes('pan') || lower.includes('voter') || lower.includes('dl') || lower.includes('license') || lower.includes('id_card')) return 'id_card';
+      const ratio = height / Math.max(1, width);
+      if (ratio >= 1.85) return 'full_aadhaar';
+      return 'normal_a4';
+    }
+
+    function applyToneToDataUrl(rawDataUrl, bright, contrast, bw) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = img.naturalWidth; c.height = img.naturalHeight;
+          const ctx = c.getContext('2d');
+          ctx.filter = `brightness(${bright}%) contrast(${contrast}%) ${bw ? 'grayscale(100%)' : 'grayscale(0%)'}`;
+          ctx.drawImage(img, 0, 0);
+          resolve({ dataUrl: c.toDataURL('image/jpeg', 0.96), width: c.width, height: c.height });
+        };
+        img.src = rawDataUrl;
+      });
+    }
+
+    function warpItemToFinalDataUrl(item) {
+      const rotCanvas = document.createElement('canvas');
+      renderImageToCanvas(item.img, item.rot, rotCanvas);
+      const ordered = orderPoints(eightPointsToQuad(item.corners));
+      const srcPts = ordered.map(p => ({ x: p.x * rotCanvas.width, y: p.y * rotCanvas.height }));
 
       const topW = Math.hypot(srcPts[1].x - srcPts[0].x, srcPts[1].y - srcPts[0].y);
       const botW = Math.hypot(srcPts[2].x - srcPts[3].x, srcPts[2].y - srcPts[3].y);
       const leftH = Math.hypot(srcPts[3].x - srcPts[0].x, srcPts[3].y - srcPts[0].y);
       const rightH = Math.hypot(srcPts[2].x - srcPts[1].x, srcPts[2].y - srcPts[1].y);
+      const outW = Math.max(400, Math.round(Math.max(topW, botW)));
+      const outH = Math.max(400, Math.round(Math.max(leftH, rightH)));
 
-      const outW = Math.max(300, Math.round(Math.max(topW, botW)));
-      const outH = Math.max(300, Math.round(Math.max(leftH, rightH)));
+      const warped = document.createElement('canvas');
+      warped.width = outW; warped.height = outH;
+      const isFull = ordered[0].x <= 0.02 && ordered[0].y <= 0.02 && ordered[2].x >= 0.98 && ordered[2].y >= 0.98;
 
-      if (cvReady) {
-        const mats = [];
-        const track = (m) => { mats.push(m); return m; };
+      if (isFull) {
+        warped.getContext('2d').drawImage(rotCanvas, 0, 0, outW, outH);
+      } else if (cvReady) {
+        const mats = []; const track = (m) => { mats.push(m); return m; };
         try {
-          const src = track(cv.imread(sourceCanvas));
+          const src = track(cv.imread(rotCanvas));
           const dst = track(new cv.Mat());
           const srcTri = track(cv.matFromArray(4, 1, cv.CV_32FC2, [
-            srcPts[0].x, srcPts[0].y,
-            srcPts[1].x, srcPts[1].y,
-            srcPts[2].x, srcPts[2].y,
-            srcPts[3].x, srcPts[3].y
+            srcPts[0].x, srcPts[0].y, srcPts[1].x, srcPts[1].y,
+            srcPts[2].x, srcPts[2].y, srcPts[3].x, srcPts[3].y
           ]));
-          const dstTri = track(cv.matFromArray(4, 1, cv.CV_32FC2, [
-            0, 0, outW, 0, outW, outH, 0, outH
-          ]));
+          const dstTri = track(cv.matFromArray(4, 1, cv.CV_32FC2, [0, 0, outW, 0, outW, outH, 0, outH]));
           const M = track(cv.getPerspectiveTransform(srcTri, dstTri));
           cv.warpPerspective(src, dst, M, new cv.Size(outW, outH), cv.INTER_CUBIC, cv.BORDER_REPLICATE);
-
-          warpedCanvasRaw = document.createElement('canvas');
-          warpedCanvasRaw.width = outW;
-          warpedCanvasRaw.height = outH;
-          cv.imshow(warpedCanvasRaw, dst);
+          cv.imshow(warped, dst);
         } finally {
           mats.forEach(m => { try { if (m && !m.isDeleted()) m.delete(); } catch {} });
         }
       } else {
-        warpedCanvasRaw = document.createElement('canvas');
-        warpedCanvasRaw.width = outW;
-        warpedCanvasRaw.height = outH;
-        warpedCanvasRaw.getContext('2d').drawImage(sourceCanvas, 0, 0, outW, outH);
+        warped.getContext('2d').drawImage(rotCanvas, 0, 0, outW, outH);
       }
 
-      previewBox.style.display = 'block';
-      updateFilters();
-      previewBox.scrollIntoView({ behavior: 'smooth' });
-    };
+      const cleanDoc = !!item.cleanDoc;
+      const cleaned = cleanDocumentCanvas(warped, cleanDoc);
+      const rawDataUrl = cleaned.toDataURL('image/jpeg', 0.97);
+      const bright = item.bright ?? 106;
+      const contrast = item.contrast ?? 155;
+      const bw = !!item.bw;
 
-    function updateFilters() {
-      if (!warpedCanvasRaw) return;
-      finalCanvas.width = warpedCanvasRaw.width;
-      finalCanvas.height = warpedCanvasRaw.height;
-      fCtx.filter = `brightness(${brightInput.value}%) contrast(${contrastInput.value}%) ${bwMode.checked ? 'grayscale(100%)' : 'grayscale(0%)'}`;
-      fCtx.drawImage(warpedCanvasRaw, 0, 0);
+      const finalC = document.createElement('canvas');
+      finalC.width = outW; finalC.height = outH;
+      const fCtx = finalC.getContext('2d');
+      fCtx.filter = `brightness(${bright}%) contrast(${contrast}%) ${bw ? 'grayscale(100%)' : 'grayscale(0%)'}`;
+      fCtx.drawImage(cleaned, 0, 0);
+
+      const format = autoDetectFormat(item.name, outW, outH);
+      return {
+        dataUrl: finalC.toDataURL('image/jpeg', 0.96),
+        rawDataUrl,
+        width: outW, height: outH, format,
+        bright, contrast, bw, cleanDoc,
+        rawItem: {
+          name: item.name, img: item.img, rot: item.rot,
+          corners: item.corners.map(p => ({ ...p })),
+          bright, contrast, bw, cleanDoc
+        }
+      };
     }
 
-    brightInput.oninput = updateFilters;
-    contrastInput.oninput = updateFilters;
-    bwMode.onchange = updateFilters;
-
-    window.addPageToList = () => {
-      if (!finalCanvas.width || !finalCanvas.height) return;
-      pages.push({
-        dataUrl: finalCanvas.toDataURL('image/jpeg', 0.92),
-        width: finalCanvas.width,
-        height: finalCanvas.height,
-        copies: Math.max(1, parseInt(globalCopiesInput.value, 10) || 1)
+    function rotateDataUrlToOrientation(page, wantLandscape) {
+      return new Promise((resolve) => {
+        const isLand = page.width > page.height;
+        if (isLand === wantLandscape) return resolve(page);
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = img.naturalHeight; c.height = img.naturalWidth;
+          const ctx = c.getContext('2d');
+          ctx.translate(c.width / 2, c.height / 2);
+          ctx.rotate(Math.PI / 2);
+          ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
+          resolve({ ...page, dataUrl: c.toDataURL('image/jpeg', 0.96), width: c.width, height: c.height });
+        };
+        img.src = page.dataUrl;
       });
+    }
+
+    window.autoPairPages = () => {
+      if (pages.length < 2) return;
+      const groups = new Map();
+      pages.forEach((p) => {
+        const key = `${p.format || 'normal_a4'}::${extractPairKey(p.name)}`;
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(p);
+      });
+      const ordered = [];
+      groups.forEach((arr) => arr.forEach(item => ordered.push(item)));
+      pages = ordered;
       renderPages();
-      previewBox.style.display = 'none';
-      stageWrap.style.display = 'none';
-      fileInput.value = '';
-      setStatus(`ಪುಟ ${pages.length} ಸೇರಿಸಲಾಗಿದೆ`, 'success');
+    };
+
+    window.cropAllAndAddPages = () => {
+      if (!batchItems.length) return;
+      if (editingPageIndex >= 0) {
+        const updated = warpItemToFinalDataUrl(batchItems[0]);
+        pages[editingPageIndex] = { ...pages[editingPageIndex], ...updated };
+        editingPageIndex = -1;
+        batchItems = []; currentIndex = -1;
+        stageWrap.style.display = 'none'; navBanner.style.display = 'none';
+        setStageButtonsEnabled(false);
+        renderPages(); openReviewModal(); return;
+      }
+      const copies = Math.max(1, parseInt(globalCopiesInput.value, 10) || 1);
+      batchItems.forEach(item => {
+        const warped = warpItemToFinalDataUrl(item);
+        pages.push({ ...warped, copies, name: item.name });
+      });
+      batchItems = []; currentIndex = -1;
+      stageWrap.style.display = 'none'; navBanner.style.display = 'none'; fileInput.value = '';
+      setStageButtonsEnabled(false);
+      window.autoPairPages(); renderPages(); openReviewModal();
+    };
+
+    window.reEditPage = (idx) => {
+      const p = pages[idx];
+      if (!p || !p.rawItem) return;
+      closeReviewModal();
+      editingPageIndex = idx;
+      batchItems = [{
+        name: p.rawItem.name, img: p.rawItem.img, rot: p.rawItem.rot,
+        corners: p.rawItem.corners.map(pt => ({ ...pt })),
+        bright: p.bright ?? 106, contrast: p.contrast ?? 155, bw: !!p.bw, cleanDoc: !!p.cleanDoc
+      }];
+      selectBatchItem(0);
+      stageWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
 
     globalCopiesInput.onchange = () => {
       const c = Math.max(1, parseInt(globalCopiesInput.value, 10) || 1);
-      pages.forEach(p => { p.copies = c; });
+      pages.forEach(p => { p.copies = c; }); renderPages();
+    };
+
+    window.changePageFormat = (i, fmt) => { pages[i].format = fmt; };
+    window.changePageClean = (i, checked) => {
+      const p = pages[i];
+      if (!p || !p.rawItem) return;
+      p.cleanDoc = !!checked;
+      p.rawItem.cleanDoc = p.cleanDoc;
+      const updated = warpItemToFinalDataUrl({
+        ...p.rawItem,
+        bright: p.bright ?? 106,
+        contrast: p.contrast ?? 155,
+        bw: !!p.bw,
+        cleanDoc: p.cleanDoc
+      });
+      pages[i] = { ...p, ...updated };
+      renderPages();
+    };
+
+    window.updatePageTone = async (i, field, val) => {
+      const p = pages[i];
+      if (!p) return;
+      if (field === 'bright') p.bright = parseInt(val, 10) || 106;
+      if (field === 'contrast') p.contrast = parseInt(val, 10) || 155;
+      if (field === 'bw') p.bw = !!val;
+      if (p.rawItem) { p.rawItem.bright = p.bright; p.rawItem.contrast = p.contrast; p.rawItem.bw = p.bw; }
+      const base = p.rawDataUrl || p.dataUrl;
+      const toned = await applyToneToDataUrl(base, p.bright ?? 106, p.contrast ?? 155, !!p.bw);
+      p.dataUrl = toned.dataUrl; p.width = toned.width; p.height = toned.height;
       renderPages();
     };
 
     function renderPages() {
-      pagesGrid.innerHTML = '';
-      pageCountEl.textContent = pages.length;
+      pagesGrid.innerHTML = ''; pageCountEl.textContent = pages.length;
       const hasPages = pages.length > 0;
-      clearBtn.disabled = !hasPages;
-      sendPrintBtn.disabled = !hasPages;
-
+      reviewBtn.disabled = !hasPages; clearBtn.disabled = !hasPages; sendPrintBtn.disabled = !hasPages;
       pages.forEach((p, idx) => {
         const div = document.createElement('div');
         div.className = 'page-card';
+        const isClean = !!p.cleanDoc;
         div.innerHTML = `
-          <div><strong>ಪುಟ ${idx + 1}</strong></div>
-          <img src="${p.dataUrl}" alt="Page ${idx + 1}" />
-          <div class="page-meta">
-            <label>ಪ್ರತಿಗಳು: <input type="number" min="1" value="${p.copies}" onchange="changePageCopies(${idx}, this.value)"></label>
+          <div><strong>ಫೈಲ್ ${idx + 1}</strong></div>
+          <img src="${p.dataUrl}" alt="Page ${idx + 1}" onclick="openReviewModal()" />
+          <select onchange="changePageFormat(${idx}, this.value)">
+            <option value="normal_a4" ${p.format === 'normal_a4' ? 'selected' : ''}>ಸಾಮಾನ್ಯ A4</option>
+            <option value="id_card" ${p.format === 'id_card' ? 'selected' : ''}>🪪 ID Card (ಮೇಲೆ 2 ಬದಿ)</option>
+            <option value="full_aadhaar" ${p.format === 'full_aadhaar' ? 'selected' : ''}>🧾 ಪೂರ್ತಿ ಆಧಾರ್ (ಉದ್ದ 2 ಬದಿ)</option>
+          </select>
+          <div class="page-tone-box">
+            <label style="display:flex; align-items:center; gap:5px; margin-bottom:5px; cursor:pointer;">
+              <input type="checkbox" ${isClean ? 'checked' : ''} onchange="changePageClean(${idx}, this.checked)"> Auto Clean
+            </label>
+            <div class="page-tone-row"><span>ಬ್ರೈಟ್</span><input type="range" min="60" max="170" value="${p.bright ?? 106}" onchange="updatePageTone(${idx}, 'bright', this.value)"></div>
+            <div class="page-tone-row"><span>ಕಾಂಟ್ರಾಸ್ಟ್</span><input type="range" min="60" max="240" value="${p.contrast ?? 155}" onchange="updatePageTone(${idx}, 'contrast', this.value)"></div>
+            <label><input type="checkbox" ${p.bw ? 'checked' : ''} onchange="updatePageTone(${idx}, 'bw', this.checked)"> B&W (Xerox)</label>
           </div>
+          <div class="page-meta"><label>ಪ್ರತಿಗಳು: <input type="number" min="1" value="${p.copies}" onchange="changePageCopies(${idx}, this.value)"></label></div>
           <div class="page-actions">
             <button class="small" ${idx === 0 ? 'disabled' : ''} onclick="movePage(${idx}, -1)">↑</button>
             <button class="small" ${idx === pages.length - 1 ? 'disabled' : ''} onclick="movePage(${idx}, 1)">↓</button>
+            <button class="warning" style="padding:5px 8px; font-size:12px;" onclick="reEditPage(${idx})">✏️ ತಿದ್ದುಪಡಿ</button>
             <button class="danger" onclick="removePage(${idx})">ಅಳಿಸಿ</button>
-          </div>
-        `;
+          </div>`;
         pagesGrid.appendChild(div);
       });
     }
@@ -704,73 +1206,165 @@
       const t = i + d;
       if (t < 0 || t >= pages.length) return;
       [pages[i], pages[t]] = [pages[t], pages[i]];
-      renderPages();
+      renderPages(); if (reviewModal.style.display === 'block') openReviewModal();
     };
-    window.removePage = (i) => { pages.splice(i, 1); renderPages(); };
+    window.removePage = (i) => {
+      pages.splice(i, 1); renderPages();
+      if (pages.length === 0) closeReviewModal(); else if (reviewModal.style.display === 'block') openReviewModal();
+    };
     window.clearAllPages = () => {
       if (!confirm('ಎಲ್ಲಾ ಪುಟಗಳನ್ನು ತೆಗೆದುಹಾಕಬೇಕೇ?')) return;
-      pages = [];
-      renderPages();
-      setStatus('ಸಿದ್ಧವಾಗಿದೆ', '');
+      pages = []; renderPages(); closeReviewModal(); setStatus('');
     };
 
-    function buildPdfBlob() {
+    function getLayoutBoxes(format, pdfW) {
+      if (format === 'full_aadhaar') {
+        const marginX = 22, topY = 22, gap = 5;
+        const boxW = (pdfW - marginX * 2 - gap) / 2;
+        const boxH = 248;
+        return [
+          { x: marginX, y: topY, w: boxW, h: boxH, landscape: false },
+          { x: marginX + boxW + gap, y: topY, w: boxW, h: boxH, landscape: false }
+        ];
+      }
+      if (format === 'id_card') {
+        const marginX = 24, topY = 26, gap = 5;
+        const boxW = (pdfW - marginX * 2 - gap) / 2;
+        const boxH = 56;
+        return [
+          { x: marginX, y: topY, w: boxW, h: boxH, landscape: true },
+          { x: marginX + boxW + gap, y: topY, w: boxW, h: boxH, landscape: true }
+        ];
+      }
+      return null;
+    }
+
+    function fitImageInBox(pdf, dataUrl, imgW, imgH, box) {
+      const pad = 1.5;
+      const availW = box.w - pad * 2, availH = box.h - pad * 2;
+      const ratio = imgW / imgH;
+      let rw = availW, rh = availW / ratio;
+      if (rh > availH) { rh = availH; rw = availH * ratio; }
+      const rx = box.x + pad + (availW - rw) / 2;
+      const ry = box.y + pad + (availH - rh) / 2;
+      pdf.addImage(dataUrl, 'JPEG', rx, ry, rw, rh);
+    }
+
+    async function renderSheetsToPreviewImages() {
       const { jsPDF } = window.jspdf;
       const pdf = new jsPDF('p', 'mm', 'a4');
       const pdfW = pdf.internal.pageSize.getWidth();
       const pdfH = pdf.internal.pageSize.getHeight();
-      const margin = 8;
-      const maxW = pdfW - margin * 2;
-      const maxH = pdfH - margin * 2;
 
-      let added = 0;
-      pages.forEach((p) => {
-        const copies = Math.max(1, parseInt(p.copies, 10) || 1);
-        for (let c = 0; c < copies; c++) {
-          if (added > 0) pdf.addPage();
+      const expanded = [];
+      pages.forEach((p, origIdx) => {
+        const c = Math.max(1, parseInt(p.copies, 10) || 1);
+        for (let i = 0; i < c; i++) expanded.push({ ...p, origIdx });
+      });
+
+      const previews = [];
+      let sheets = 0;
+      let i = 0;
+
+      while (i < expanded.length) {
+        const currentFmt = expanded[i].format || 'normal_a4';
+        const boxes = getLayoutBoxes(currentFmt, pdfW);
+        if (sheets > 0) pdf.addPage();
+
+        if (!boxes) {
+          const p = expanded[i];
+          const margin = 12, maxW = pdfW - margin * 2, maxH = pdfH - margin * 2;
           const ratio = p.width / p.height;
           let rw = maxW, rh = maxW / ratio;
           if (rh > maxH) { rh = maxH; rw = maxH * ratio; }
           pdf.addImage(p.dataUrl, 'JPEG', (pdfW - rw) / 2, (pdfH - rh) / 2, rw, rh);
-          added++;
+          previews.push({ url: p.dataUrl, sourceIndices: [p.origIdx], label: `A4 ಪುಟ ${sheets + 1}` });
+          sheets++; i += 1; continue;
         }
-      });
-      return { blob: pdf.output('blob'), sheets: added };
+
+        const p1Raw = expanded[i];
+        const p2Raw = (expanded[i + 1] && (expanded[i + 1].format || 'normal_a4') === currentFmt)
+          ? expanded[i + 1] : null;
+
+        const p1 = await rotateDataUrlToOrientation(p1Raw, boxes[0].landscape);
+        const p2 = p2Raw ? await rotateDataUrlToOrientation(p2Raw, boxes[1].landscape) : null;
+
+        fitImageInBox(pdf, p1.dataUrl, p1.width, p1.height, boxes[0]);
+        if (p2) fitImageInBox(pdf, p2.dataUrl, p2.width, p2.height, boxes[1]);
+
+        const pc = document.createElement('canvas');
+        pc.width = 480; pc.height = 678;
+        const pctx = pc.getContext('2d');
+        pctx.fillStyle = '#fff'; pctx.fillRect(0, 0, pc.width, pc.height);
+        const scalePx = pc.width / pdfW;
+
+        for (let b = 0; b < 2; b++) {
+          const item = b === 0 ? p1 : p2;
+          if (!item) continue;
+          const bx = boxes[b].x * scalePx, by = boxes[b].y * scalePx, bw = boxes[b].w * scalePx, bh = boxes[b].h * scalePx;
+          const img = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = item.dataUrl; });
+          const r = img.naturalWidth / img.naturalHeight;
+          let rw = bw - 6, rh = rw / r;
+          if (rh > bh - 6) { rh = bh - 6; rw = rh * r; }
+          pctx.drawImage(img, bx + (bw - rw) / 2, by + (bh - rh) / 2, rw, rh);
+        }
+
+        const indices = p2Raw ? [p1Raw.origIdx, p2Raw.origIdx] : [p1Raw.origIdx];
+        previews.push({ url: pc.toDataURL('image/jpeg', 0.96), sourceIndices: indices, label: `A4 ಪುಟ ${sheets + 1}` });
+        sheets++;
+        i += p2Raw ? 2 : 1;
+      }
+
+      return { blob: pdf.output('blob'), sheets, previews };
     }
+
+    window.openReviewModal = async () => {
+      if (!pages.length) return;
+      reviewScrollList.innerHTML = '<div>...</div>';
+      reviewModal.style.display = 'block';
+      const { previews } = await renderSheetsToPreviewImages();
+      reviewScrollList.innerHTML = '';
+      previews.forEach((pObj) => {
+        const div = document.createElement('div');
+        div.className = 'review-sheet-card';
+        const editBtns = pObj.sourceIndices.map((sIdx) =>
+          `<button class="warning" onclick="reEditPage(${sIdx})">✏️ ಫೈಲ್ ${sIdx + 1}</button>`
+        ).join('');
+        div.innerHTML = `
+          <div><strong>${pObj.label}</strong></div>
+          <img src="${pObj.url}" alt="${pObj.label}" />
+          <div class="review-sheet-actions">${editBtns}</div>
+        `;
+        reviewScrollList.appendChild(div);
+      });
+    };
+
+    window.closeReviewModal = () => { reviewModal.style.display = 'none'; };
+    window.confirmAndPrintFromReview = () => { closeReviewModal(); sendToShopPrinter(); };
 
     window.sendToShopPrinter = async function () {
       if (!pages.length) return;
       sendPrintBtn.disabled = true;
-      setStatus('ಪ್ರಿಂಟರ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...', 'sending');
-
+      setStatus('...', 'sending');
       try {
-        const { blob, sheets } = buildPdfBlob();
+        const { blob, sheets } = await renderSheetsToPreviewImages();
         const jobId = `PRINT-${Date.now()}`;
         const pdfPath = `${jobId}/${jobId}_${sheets}_Sheets.pdf`;
 
         const { error: upErr } = await supabase.storage
-          .from(STORAGE_BUCKET)
-          .upload(pdfPath, blob, { contentType: 'application/pdf', upsert: true });
-        if (upErr) throw new Error(`Upload ವಿಫಲ: ${upErr.message}`);
+          .from(STORAGE_BUCKET).upload(pdfPath, blob, { contentType: 'application/pdf', upsert: true });
+        if (upErr) throw new Error(upErr.message);
 
         const { error: insErr } = await supabase.from('orders').insert({
-          id: jobId,
-          pdf_path: pdfPath,
-          bw_sheets: sheets,
-          color_sheets: 0,
-          total_amount: 0,
-          status: 'pending'
+          id: jobId, pdf_path: pdfPath, bw_sheets: sheets, color_sheets: 0, total_amount: 0, status: 'pending'
         });
-        if (insErr) throw new Error(`ಕಳುಹಿಸಲು ವಿಫಲ: ${insErr.message}`);
+        if (insErr) throw new Error(insErr.message);
 
-        setStatus('ಪ್ರಿಂಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ! ✅', 'success');
-        alert('ನಿಮ್ಮ ಫೈಲ್ ಸೈಬರ್ ಕೆಫೆಗೆ ಕಳುಹಿಸಲಾಗಿದೆ! ಅನುಮತಿ ನೀಡಿದ ತಕ್ಷಣ ಪ್ರಿಂಟ್ ಬರುತ್ತದೆ.');
-        pages = [];
-        renderPages();
+        setStatus('✓', 'success');
+        alert('✓');
+        pages = []; renderPages();
       } catch (err) {
-        alert(err.message);
-        setStatus('ದೋಷ ಉಂಟಾಗಿದೆ', '');
-        sendPrintBtn.disabled = false;
+        alert(err.message); setStatus('!', ''); sendPrintBtn.disabled = false;
       }
     };
   </script>
