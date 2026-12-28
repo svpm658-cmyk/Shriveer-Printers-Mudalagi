@@ -359,7 +359,7 @@
 
     <div class="upload-box" id="uploadBox">
       <div class="upload-actions">
-        <input type="file" id="fileInput" accept="image/*" multiple />
+        <input type="file" id="fileInput" accept="image/*,application/pdf,.pdf" multiple />
         <button type="button" class="secondary" onclick="pasteFromClipboard()">📋 ಪೇಸ್ಟ್ ಮಾಡಿ (Ctrl+V)</button>
       </div>
     </div>
@@ -429,6 +429,7 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script async src="https://docs.opencv.org/4.9.0/opencv.js"></script>
 
   <script type="module">
@@ -440,7 +441,11 @@
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Logo loader with automatic filename fallback
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
     const shopLogoImg = document.getElementById('shopLogoImg');
     const shopLogoFallback = document.getElementById('shopLogoFallback');
     const logoCandidates = ['shop-logo.png', 'shop-logo.jpg', 'shop-logo.jpeg', 'logo.png', 'logo.jpg'];
@@ -870,29 +875,91 @@
     window.addEventListener('touchmove', onPointerMove, { passive: false });
     window.addEventListener('touchend', onPointerUp);
 
+    function isPdfFile(file) {
+      if (!file) return false;
+      return file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+    }
+
+    async function pdfFileToBatchItems(file, defaultClean) {
+      if (!window.pdfjsLib) {
+        alert('PDF ಲೈಬ್ರರಿ ಲೋಡ್ ಆಗಿಲ್ಲ. ಪುಟವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ.');
+        return [];
+      }
+      const buf = await file.arrayBuffer();
+      const pdfDoc = await window.pdfjsLib.getDocument({ data: buf }).promise;
+      const items = [];
+
+      for (let p = 1; p <= pdfDoc.numPages; p++) {
+        const page = await pdfDoc.getPage(p);
+        const viewport = page.getViewport({ scale: 2.0 });
+        const c = document.createElement('canvas');
+        c.width = Math.round(viewport.width);
+        c.height = Math.round(viewport.height);
+        await page.render({ canvasContext: c.getContext('2d'), viewport }).promise;
+
+        const dataUrl = c.toDataURL('image/jpeg', 0.95);
+        const img = await new Promise((resolve) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.src = dataUrl;
+        });
+
+        const temp = document.createElement('canvas');
+        renderImageToCanvas(img, 0, temp);
+
+        items.push({
+          name: `${file.name}_p${p}.jpg`,
+          img,
+          rot: 0,
+          corners: fullFrameEightPoints(),
+          bright: 106,
+          contrast: 155,
+          bw: false,
+          cleanDoc: defaultClean
+        });
+      }
+      return items;
+    }
+
     async function loadFilesIntoBatch(files, append = false) {
-      const imageFiles = (files || []).filter(f => f && f.type && f.type.startsWith('image/'));
-      if (!imageFiles.length) return;
+      const validFiles = (files || []).filter(f => f && ((f.type && f.type.startsWith('image/')) || isPdfFile(f)));
+      if (!validFiles.length) return;
       editingPageIndex = -1;
       setStatus('...', 'sending');
       const defaultClean = !!autoCleanCheck.checked;
-      const loaded = await Promise.all(imageFiles.map(file => new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const temp = document.createElement('canvas');
-            renderImageToCanvas(img, 0, temp);
-            resolve({
-              name: file.name || 'pasted_image.jpg', img, rot: 0,
-              corners: detectCornersForCanvas(temp),
-              bright: 106, contrast: 155, bw: false, cleanDoc: defaultClean
-            });
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      })));
+      const loaded = [];
+
+      for (const file of validFiles) {
+        if (isPdfFile(file)) {
+          const pdfItems = await pdfFileToBatchItems(file, defaultClean);
+          loaded.push(...pdfItems);
+        } else {
+          const item = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+              const img = new Image();
+              img.onload = () => {
+                const temp = document.createElement('canvas');
+                renderImageToCanvas(img, 0, temp);
+                resolve({
+                  name: file.name || 'pasted_image.jpg', img, rot: 0,
+                  corners: detectCornersForCanvas(temp),
+                  bright: 106, contrast: 155, bw: false, cleanDoc: defaultClean
+                });
+              };
+              img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+          });
+          loaded.push(item);
+        }
+      }
+
+      if (!loaded.length) {
+        setStatus('!', '');
+        return;
+      }
+
       if (append && batchItems.length > 0) {
         const startIdx = batchItems.length;
         batchItems = batchItems.concat(loaded);
