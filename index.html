@@ -360,7 +360,6 @@
     <div class="upload-box" id="uploadBox">
       <div class="upload-actions">
         <input type="file" id="fileInput" accept="image/*,application/pdf,.pdf" multiple />
-        <button type="button" class="secondary" onclick="pasteFromClipboard()">📋 ಪೇಸ್ಟ್ ಮಾಡಿ (Ctrl+V)</button>
       </div>
     </div>
 
@@ -400,7 +399,7 @@
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <h3 style="margin:0;">ಸೇರಿಸಿದ ಪುಟಗಳು (<span id="pageCount">0</span>)</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="secondary" onclick="autoPairPages()">🔗 Auto Pair (ID/ಹೆಸರು)</button>
+          <button class="secondary" onclick="autoPairPages()">🔗 Auto Pair (2 ಬದಿ)</button>
           <button class="secondary" id="reviewBtn" disabled onclick="openReviewModal()">👁️ A4 ವೀಕ್ಷಿಸಿ (Review)</button>
           <button class="danger" id="clearBtn" disabled onclick="clearAllPages()">🗑️ ಎಲ್ಲಾ ತೆಗೆಯಿರಿ</button>
         </div>
@@ -566,7 +565,7 @@
         return out;
       }
 
-      if (cvReady && canvas.width * canvas.height < 5200000) {
+      if (cvReady && canvas.width * canvas.height < 6500000) {
         const mats = [];
         const track = (m) => { mats.push(m); return m; };
         try {
@@ -577,15 +576,15 @@
           const channels = track(new cv.MatVector());
           cv.split(bgr, channels);
 
-          const kSize = Math.max(41, (Math.round(Math.min(canvas.width, canvas.height) / 10) | 1));
+          const kSize = Math.max(45, (Math.round(Math.min(canvas.width, canvas.height) / 9) | 1));
           const cleanedChannels = track(new cv.MatVector());
 
           for (let c = 0; c < 3; c++) {
             const ch = track(channels.get(c));
             const blur = track(new cv.Mat());
-            cv.GaussianBlur(ch, blur, new cv.Size(0, 0), 1.3);
+            cv.GaussianBlur(ch, blur, new cv.Size(0, 0), 1.4);
             const sharp = track(new cv.Mat());
-            cv.addWeighted(ch, 1.45, blur, -0.45, 0, sharp);
+            cv.addWeighted(ch, 1.55, blur, -0.55, 0, sharp);
 
             const bg = track(new cv.Mat());
             cv.GaussianBlur(sharp, bg, new cv.Size(kSize, kSize), 0);
@@ -594,7 +593,7 @@
             cv.subtract(sharp, bg, lifted);
 
             const outCh = track(new cv.Mat());
-            cv.addWeighted(sharp, 0.72, lifted, 0.65, 58, outCh);
+            cv.addWeighted(sharp, 0.72, lifted, 0.7, 64, outCh);
             cleanedChannels.push_back(outCh);
           }
 
@@ -606,14 +605,26 @@
           cv.imshow(out, mergedRgba);
           return out;
         } catch {
-          // fallback below
+          // fallback
         } finally {
           mats.forEach(m => { try { if (m && !m.isDeleted()) m.delete(); } catch {} });
         }
       }
 
       const ctx = out.getContext('2d');
-      ctx.filter = 'contrast(130%) brightness(112%) saturate(105%)';
+      ctx.filter = 'contrast(138%) brightness(114%) saturate(105%)';
+      ctx.drawImage(canvas, 0, 0);
+      return out;
+    }
+
+    function enhanceForCrispPrint(canvas, bright, contrast, bw) {
+      const out = document.createElement('canvas');
+      out.width = canvas.width;
+      out.height = canvas.height;
+      const ctx = out.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.filter = `brightness(${bright}%) contrast(${contrast}%) ${bw ? 'grayscale(100%)' : 'grayscale(0%)'}`;
       ctx.drawImage(canvas, 0, 0);
       return out;
     }
@@ -624,7 +635,7 @@
 
       const isCleanOn = !!item.cleanDoc;
       if (isCleanOn) {
-        const maxSide = 1400;
+        const maxSide = 1600;
         const scale = Math.min(1, maxSide / Math.max(sourceCanvas.width, sourceCanvas.height));
         const temp = document.createElement('canvas');
         temp.width = Math.max(1, Math.round(sourceCanvas.width * scale));
@@ -881,32 +892,23 @@
     }
 
     async function pdfFileToBatchItems(file, defaultClean) {
-      if (!window.pdfjsLib) {
-        alert('PDF ಲೈಬ್ರರಿ ಲೋಡ್ ಆಗಿಲ್ಲ. ಪುಟವನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ.');
-        return [];
-      }
+      if (!window.pdfjsLib) return [];
       const buf = await file.arrayBuffer();
       const pdfDoc = await window.pdfjsLib.getDocument({ data: buf }).promise;
       const items = [];
-
       for (let p = 1; p <= pdfDoc.numPages; p++) {
         const page = await pdfDoc.getPage(p);
-        const viewport = page.getViewport({ scale: 2.0 });
+        const viewport = page.getViewport({ scale: 2.5 });
         const c = document.createElement('canvas');
         c.width = Math.round(viewport.width);
         c.height = Math.round(viewport.height);
         await page.render({ canvasContext: c.getContext('2d'), viewport }).promise;
-
-        const dataUrl = c.toDataURL('image/jpeg', 0.95);
+        const dataUrl = c.toDataURL('image/jpeg', 0.98);
         const img = await new Promise((resolve) => {
           const im = new Image();
           im.onload = () => resolve(im);
           im.src = dataUrl;
         });
-
-        const temp = document.createElement('canvas');
-        renderImageToCanvas(img, 0, temp);
-
         items.push({
           name: `${file.name}_p${p}.jpg`,
           img,
@@ -925,7 +927,7 @@
       const validFiles = (files || []).filter(f => f && ((f.type && f.type.startsWith('image/')) || isPdfFile(f)));
       if (!validFiles.length) return;
       editingPageIndex = -1;
-      setStatus('...', 'sending');
+      setStatus('ಫೈಲ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ...', 'sending');
       const defaultClean = !!autoCleanCheck.checked;
       const loaded = [];
 
@@ -955,11 +957,7 @@
         }
       }
 
-      if (!loaded.length) {
-        setStatus('!', '');
-        return;
-      }
-
+      if (!loaded.length) { setStatus('ಫೈಲ್ ಲೋಡ್ ಆಗಲಿಲ್ಲ', ''); return; }
       if (append && batchItems.length > 0) {
         const startIdx = batchItems.length;
         batchItems = batchItems.concat(loaded);
@@ -968,7 +966,7 @@
         batchItems = loaded;
         selectBatchItem(0);
       }
-      setStatus('✓', 'success');
+      setStatus('✅ ಫೈಲ್ ಸಿದ್ಧವಾಗಿದೆ', 'success');
     }
 
     fileInput.addEventListener('change', async (e) => {
@@ -984,27 +982,20 @@
       }
     });
 
-    window.pasteFromClipboard = async () => {
-      try {
-        if (!navigator.clipboard || !navigator.clipboard.read) { alert('Ctrl + V'); return; }
-        const clipItems = await navigator.clipboard.read();
-        const files = [];
-        for (const item of clipItems) {
-          const imgType = item.types.find(t => t.startsWith('image/'));
-          if (imgType) {
-            const blob = await item.getType(imgType);
-            files.push(new File([blob], `clipboard_${Date.now()}.png`, { type: imgType }));
-          }
-        }
-        if (files.length > 0) await loadFilesIntoBatch(files, true);
-      } catch { alert('Ctrl + V'); }
-    };
-
     uploadBox.addEventListener('dragover', (e) => { e.preventDefault(); uploadBox.classList.add('drag-over'); });
     uploadBox.addEventListener('dragleave', () => uploadBox.classList.remove('drag-over'));
     uploadBox.addEventListener('drop', async (e) => {
       e.preventDefault(); uploadBox.classList.remove('drag-over');
       await loadFilesIntoBatch(Array.from(e.dataTransfer?.files || []), true);
+    });
+
+    window.addEventListener('dragover', (e) => e.preventDefault());
+    window.addEventListener('drop', async (e) => {
+      const files = Array.from(e.dataTransfer?.files || []);
+      if (files.length > 0) {
+        e.preventDefault();
+        await loadFilesIntoBatch(files, true);
+      }
     });
 
     window.rotateSource = (deg) => {
@@ -1037,15 +1028,20 @@
       return base || clean;
     }
 
-    function autoDetectFormat(name, width, height) {
+    function detectDocumentFormatFromImage(name, width, height) {
       const lower = (name || '').toLowerCase();
-      if (lower.includes('photo') || lower.includes('img_') || lower.includes('pic') || lower.includes('wedding') || lower.includes('passport')) {
+      if (lower.includes('photo') || lower.includes('img_') || lower.includes('pic') || lower.includes('wedding') || lower.includes('passport') || lower.includes('bill') || lower.includes('receipt')) {
         return 'normal_a4';
       }
-      if (lower.includes('aadhaar') || lower.includes('aadhar') || lower.includes('full_aadhaar')) return 'full_aadhaar';
-      if (lower.includes('pan') || lower.includes('voter') || lower.includes('dl') || lower.includes('license') || lower.includes('id_card')) return 'id_card';
+      if (lower.includes('full_aadhaar') || lower.includes('aadhaar_full') || lower.includes('eaadhaar')) {
+        return 'full_aadhaar';
+      }
+      if (lower.includes('pan') || lower.includes('voter') || lower.includes('dl') || lower.includes('license') || lower.includes('id_card') || lower.includes('card')) {
+        return 'id_card';
+      }
       const ratio = height / Math.max(1, width);
       if (ratio >= 1.85) return 'full_aadhaar';
+      if (ratio >= 0.52 && ratio <= 0.72 && Math.max(width, height) <= 2600) return 'id_card';
       return 'normal_a4';
     }
 
@@ -1056,9 +1052,11 @@
           const c = document.createElement('canvas');
           c.width = img.naturalWidth; c.height = img.naturalHeight;
           const ctx = c.getContext('2d');
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
           ctx.filter = `brightness(${bright}%) contrast(${contrast}%) ${bw ? 'grayscale(100%)' : 'grayscale(0%)'}`;
           ctx.drawImage(img, 0, 0);
-          resolve({ dataUrl: c.toDataURL('image/jpeg', 0.96), width: c.width, height: c.height });
+          resolve({ dataUrl: c.toDataURL('image/jpeg', 0.98), width: c.width, height: c.height });
         };
         img.src = rawDataUrl;
       });
@@ -1074,8 +1072,8 @@
       const botW = Math.hypot(srcPts[2].x - srcPts[3].x, srcPts[2].y - srcPts[3].y);
       const leftH = Math.hypot(srcPts[3].x - srcPts[0].x, srcPts[3].y - srcPts[0].y);
       const rightH = Math.hypot(srcPts[2].x - srcPts[1].x, srcPts[2].y - srcPts[1].y);
-      const outW = Math.max(400, Math.round(Math.max(topW, botW)));
-      const outH = Math.max(400, Math.round(Math.max(leftH, rightH)));
+      const outW = Math.max(600, Math.round(Math.max(topW, botW)));
+      const outH = Math.max(600, Math.round(Math.max(leftH, rightH)));
 
       const warped = document.createElement('canvas');
       warped.width = outW; warped.height = outH;
@@ -1105,20 +1103,16 @@
 
       const cleanDoc = !!item.cleanDoc;
       const cleaned = cleanDocumentCanvas(warped, cleanDoc);
-      const rawDataUrl = cleaned.toDataURL('image/jpeg', 0.97);
+      const rawDataUrl = cleaned.toDataURL('image/jpeg', 0.98);
       const bright = item.bright ?? 106;
       const contrast = item.contrast ?? 155;
       const bw = !!item.bw;
 
-      const finalC = document.createElement('canvas');
-      finalC.width = outW; finalC.height = outH;
-      const fCtx = finalC.getContext('2d');
-      fCtx.filter = `brightness(${bright}%) contrast(${contrast}%) ${bw ? 'grayscale(100%)' : 'grayscale(0%)'}`;
-      fCtx.drawImage(cleaned, 0, 0);
+      const finalC = enhanceForCrispPrint(cleaned, bright, contrast, bw);
+      const format = detectDocumentFormatFromImage(item.name, outW, outH);
 
-      const format = autoDetectFormat(item.name, outW, outH);
       return {
-        dataUrl: finalC.toDataURL('image/jpeg', 0.96),
+        dataUrl: finalC.toDataURL('image/jpeg', 0.98),
         rawDataUrl,
         width: outW, height: outH, format,
         bright, contrast, bw, cleanDoc,
@@ -1142,7 +1136,7 @@
           ctx.translate(c.width / 2, c.height / 2);
           ctx.rotate(Math.PI / 2);
           ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
-          resolve({ ...page, dataUrl: c.toDataURL('image/jpeg', 0.96), width: c.width, height: c.height });
+          resolve({ ...page, dataUrl: c.toDataURL('image/jpeg', 0.98), width: c.width, height: c.height });
         };
         img.src = page.dataUrl;
       });
@@ -1152,7 +1146,8 @@
       if (pages.length < 2) return;
       const groups = new Map();
       pages.forEach((p) => {
-        const key = `${p.format || 'normal_a4'}::${extractPairKey(p.name)}`;
+        const fmt = p.format || 'normal_a4';
+        const key = fmt === 'normal_a4' ? `a4_${Math.random()}` : `${fmt}::${extractPairKey(p.name)}`;
         if (!groups.has(key)) groups.set(key, []);
         groups.get(key).push(p);
       });
@@ -1245,9 +1240,9 @@
           <div><strong>ಫೈಲ್ ${idx + 1}</strong></div>
           <img src="${p.dataUrl}" alt="Page ${idx + 1}" onclick="openReviewModal()" />
           <select onchange="changePageFormat(${idx}, this.value)">
-            <option value="normal_a4" ${p.format === 'normal_a4' ? 'selected' : ''}>ಸಾಮಾನ್ಯ A4</option>
-            <option value="id_card" ${p.format === 'id_card' ? 'selected' : ''}>🪪 ID Card (ಮೇಲೆ 2 ಬದಿ)</option>
-            <option value="full_aadhaar" ${p.format === 'full_aadhaar' ? 'selected' : ''}>🧾 ಪೂರ್ತಿ ಆಧಾರ್ (ಉದ್ದ 2 ಬದಿ)</option>
+            <option value="normal_a4" ${p.format === 'normal_a4' ? 'selected' : ''}>ಸಾಮಾನ್ಯ A4 (Original Size)</option>
+            <option value="id_card" ${p.format === 'id_card' ? 'selected' : ''}>🪪 ID Card (2 ಬದಿ ಒಂದೇ A4)</option>
+            <option value="full_aadhaar" ${p.format === 'full_aadhaar' ? 'selected' : ''}>🧾 ಪೂರ್ತಿ ಆಧಾರ್ (2 ಬದಿ ಒಂದೇ A4)</option>
           </select>
           <div class="page-tone-box">
             <label style="display:flex; align-items:center; gap:5px; margin-bottom:5px; cursor:pointer;">
@@ -1285,19 +1280,21 @@
     };
 
     function getLayoutBoxes(format, pdfW) {
+      const marginX = 16;
+      const gap = 8;
       if (format === 'full_aadhaar') {
-        const marginX = 22, topY = 22, gap = 5;
+        const topY = 20;
         const boxW = (pdfW - marginX * 2 - gap) / 2;
-        const boxH = 248;
+        const boxH = 250;
         return [
           { x: marginX, y: topY, w: boxW, h: boxH, landscape: false },
           { x: marginX + boxW + gap, y: topY, w: boxW, h: boxH, landscape: false }
         ];
       }
       if (format === 'id_card') {
-        const marginX = 24, topY = 26, gap = 5;
+        const topY = 24;
         const boxW = (pdfW - marginX * 2 - gap) / 2;
-        const boxH = 56;
+        const boxH = 62;
         return [
           { x: marginX, y: topY, w: boxW, h: boxH, landscape: true },
           { x: marginX + boxW + gap, y: topY, w: boxW, h: boxH, landscape: true }
@@ -1307,14 +1304,17 @@
     }
 
     function fitImageInBox(pdf, dataUrl, imgW, imgH, box) {
-      const pad = 1.5;
+      const pad = 2;
       const availW = box.w - pad * 2, availH = box.h - pad * 2;
       const ratio = imgW / imgH;
       let rw = availW, rh = availW / ratio;
       if (rh > availH) { rh = availH; rw = availH * ratio; }
       const rx = box.x + pad + (availW - rw) / 2;
       const ry = box.y + pad + (availH - rh) / 2;
-      pdf.addImage(dataUrl, 'JPEG', rx, ry, rw, rh);
+      pdf.setDrawColor(210, 214, 220);
+      pdf.setLineWidth(0.25);
+      pdf.rect(box.x, box.y, box.w, box.h);
+      pdf.addImage(dataUrl, 'JPEG', rx, ry, rw, rh, undefined, 'SLOW');
     }
 
     async function renderSheetsToPreviewImages() {
@@ -1322,6 +1322,7 @@
       const pdf = new jsPDF('p', 'mm', 'a4');
       const pdfW = pdf.internal.pageSize.getWidth();
       const pdfH = pdf.internal.pageSize.getHeight();
+      const marginA4 = 14;
 
       const expanded = [];
       pages.forEach((p, origIdx) => {
@@ -1340,12 +1341,24 @@
 
         if (!boxes) {
           const p = expanded[i];
-          const margin = 12, maxW = pdfW - margin * 2, maxH = pdfH - margin * 2;
+          const maxW = pdfW - marginA4 * 2;
+          const maxH = pdfH - marginA4 * 2;
           const ratio = p.width / p.height;
           let rw = maxW, rh = maxW / ratio;
           if (rh > maxH) { rh = maxH; rw = maxH * ratio; }
-          pdf.addImage(p.dataUrl, 'JPEG', (pdfW - rw) / 2, (pdfH - rh) / 2, rw, rh);
-          previews.push({ url: p.dataUrl, sourceIndices: [p.origIdx], label: `A4 ಪುಟ ${sheets + 1}` });
+          const rx = (pdfW - rw) / 2;
+          const ry = (pdfH - rh) / 2;
+          pdf.addImage(p.dataUrl, 'JPEG', rx, ry, rw, rh, undefined, 'SLOW');
+
+          const pc = document.createElement('canvas');
+          pc.width = 480; pc.height = 678;
+          const pctx = pc.getContext('2d');
+          pctx.fillStyle = '#fff'; pctx.fillRect(0, 0, pc.width, pc.height);
+          const scalePx = pc.width / pdfW;
+          const img = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = p.dataUrl; });
+          pctx.drawImage(img, rx * scalePx, ry * scalePx, rw * scalePx, rh * scalePx);
+
+          previews.push({ url: pc.toDataURL('image/jpeg', 0.96), sourceIndices: [p.origIdx], label: `A4 ಪುಟ ${sheets + 1}` });
           sheets++; i += 1; continue;
         }
 
@@ -1369,6 +1382,9 @@
           const item = b === 0 ? p1 : p2;
           if (!item) continue;
           const bx = boxes[b].x * scalePx, by = boxes[b].y * scalePx, bw = boxes[b].w * scalePx, bh = boxes[b].h * scalePx;
+          pctx.strokeStyle = '#cbd5e1';
+          pctx.lineWidth = 1;
+          pctx.strokeRect(bx, by, bw, bh);
           const img = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = item.dataUrl; });
           const r = img.naturalWidth / img.naturalHeight;
           let rw = bw - 6, rh = rw / r;
@@ -1412,7 +1428,7 @@
     window.sendToShopPrinter = async function () {
       if (!pages.length) return;
       sendPrintBtn.disabled = true;
-      setStatus('...', 'sending');
+      setStatus('ಪ್ರಿಂಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...', 'sending');
       try {
         const { blob, sheets } = await renderSheetsToPreviewImages();
         const jobId = `PRINT-${Date.now()}`;
@@ -1427,11 +1443,13 @@
         });
         if (insErr) throw new Error(insErr.message);
 
-        setStatus('✓', 'success');
-        alert('✓');
+        setStatus('✅ ಪ್ರಿಂಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!', 'success');
+        alert(`✅ ನಿಮ್ಮ ಫೈಲ್ ಯಶಸ್ವಿಯಾಗಿ ಪ್ರಿಂಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!\n\nಆರ್ಡರ್ ID: ${jobId}\nಒಟ್ಟು A4 ಪುಟಗಳು: ${sheets}\n\nದಯವಿಟ್ಟು ಕೌಂಟರ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಪ್ರಿಂಟ್ ಪಡೆಯಿರಿ.`);
         pages = []; renderPages();
       } catch (err) {
-        alert(err.message); setStatus('!', ''); sendPrintBtn.disabled = false;
+        alert(`❌ ದೋಷ: ${err.message}`);
+        setStatus('ದೋಷ ಉಂಟಾಗಿದೆ', '');
+        sendPrintBtn.disabled = false;
       }
     };
   </script>
