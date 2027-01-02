@@ -6,42 +6,56 @@
   <title>ಶ್ರೀವೀರ ಪ್ರಿಂಟರ್ಸ್ - Scan to Print</title>
 
   <style>
+    :root {
+      --primary: #1a73e8;
+      --primary-dark: #1558b0;
+      --success: #188038;
+      --success-dark: #137333;
+      --warning: #e37400;
+      --danger: #c5221f;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #202124;
+      --muted: #5f6368;
+      --border: #dadce0;
+    }
+    * { box-sizing: border-box; }
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      max-width: 960px;
-      margin: 20px auto;
-      padding: 0 15px;
-      background-color: #f4f6f9;
-      color: #333;
+      max-width: 980px;
+      margin: 12px auto;
+      padding: 0 12px 40px;
+      background-color: var(--bg);
+      color: var(--text);
     }
     .card {
-      background: #fff;
-      padding: 20px;
+      background: var(--card);
+      padding: 18px;
       border-radius: 14px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
     }
     .header-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
-      gap: 12px;
-      padding-bottom: 8px;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e8eaed;
     }
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
     }
     .brand-logo {
-      height: 64px;
-      max-width: 240px;
+      height: 54px;
+      max-width: 220px;
       width: auto;
       object-fit: contain;
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(90, 10, 10, 0.14);
+      border-radius: 8px;
       background: #fff8dc;
       padding: 2px 6px;
     }
@@ -49,17 +63,15 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 54px;
+      height: 46px;
       padding: 0 14px;
       border-radius: 10px;
       background: linear-gradient(135deg, #5a0a0a, #8c1515);
       color: #fff8dc;
       font-weight: 800;
       font-size: 14px;
-      letter-spacing: 0.4px;
-      box-shadow: 0 4px 12px rgba(90, 10, 10, 0.18);
     }
-    h2 { margin: 0; color: #1a73e8; font-size: 20px; }
+    h2 { margin: 0; color: var(--primary); font-size: 19px; }
     .status-pill {
       padding: 6px 14px;
       border-radius: 999px;
@@ -68,41 +80,88 @@
       background: #e8f0fe;
       color: #174ea6;
     }
-    .status-pill.success { background: #e6f4ea; color: #137333; }
+    .status-pill.success { background: #e6f4ea; color: var(--success-dark); }
     .status-pill.sending { background: #fef7e0; color: #b06000; }
+    .status-pill.error { background: #fce8e6; color: var(--danger); }
 
     .upload-box {
       text-align: center;
-      padding: 18px;
-      border: 2px dashed #1a73e8;
-      border-radius: 10px;
+      padding: 22px 16px;
+      border: 2px dashed var(--primary);
+      border-radius: 12px;
       background: #f8fbff;
       margin-bottom: 14px;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
     .upload-box.drag-over {
       background: #e8f0fe;
-      border-color: #137333;
+      border-color: var(--success-dark);
     }
-    .upload-actions {
+    .upload-hint {
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Format Selector */
+    .format-selector-box {
+      background: #eef4ff;
+      border: 1px solid #c6dafc;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .format-selector-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #174ea6;
+      margin-bottom: 8px;
+    }
+    .format-btns {
       display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
     }
+    .fmt-btn {
+      background: #fff;
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .fmt-btn:hover { border-color: var(--primary); }
+    .fmt-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 3px 10px rgba(26,115,232,0.28);
+    }
+
     .top-options {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 14px;
+      flex-direction: column;
+      gap: 10px;
       background: #f8f9fa;
       padding: 12px;
-      border-radius: 8px;
+      border-radius: 10px;
       margin-bottom: 14px;
       font-size: 13px;
       font-weight: 600;
+      border: 1px solid #e8eaed;
+    }
+    .top-options-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
     }
     .top-options input[type="number"] {
       width: 58px;
@@ -113,14 +172,6 @@
       background: #fff;
       text-align: center;
     }
-    .auto-badge {
-      background: #e6f4ea;
-      color: #137333;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
     .per-file-tag {
       background: #e8f0fe;
       color: #174ea6;
@@ -128,6 +179,10 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
+      max-width: 240px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .clean-check-wrap {
       display: inline-flex;
@@ -136,15 +191,55 @@
       padding: 4px 10px;
       border-radius: 999px;
       background: #fff;
-      border: 1px solid #dadce0;
+      border: 1px solid var(--border);
       cursor: pointer;
     }
-    .clean-check-wrap input[type="checkbox"] {
-      width: 15px;
-      height: 15px;
-      accent-color: #188038;
+
+    .filter-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      width: 100%;
+    }
+    .filter-btn {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
     }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .apply-all-btn {
+      background: #0b8043;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fine-tune-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: #3c4043;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+    .fine-tune-row input[type="range"] { width: 92px; vertical-align: middle; }
 
     .nav-banner {
       display: none;
@@ -159,23 +254,25 @@
       flex-wrap: wrap;
       gap: 8px;
     }
-    .nav-btns { display: flex; gap: 8px; align-items: center; }
+    .nav-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .stage-wrap {
       position: relative;
       width: 100%;
       background: #1b1d21;
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
       display: none;
       margin-top: 8px;
       touch-action: none;
+      user-select: none;
     }
     #stageCanvas {
       display: block;
       width: 100%;
       height: auto;
       cursor: crosshair;
+      touch-action: none;
     }
 
     .controls {
@@ -188,141 +285,64 @@
     }
     .controls-left { display: flex; flex-wrap: wrap; gap: 8px; }
     button {
-      background-color: #1a73e8;
-      color: white;
+      background-color: var(--primary);
+      color: #fff;
       border: none;
       padding: 10px 14px;
       border-radius: 8px;
       cursor: pointer;
       font-size: 13px;
-      font-weight: bold;
+      font-weight: 700;
     }
-    button:hover { background-color: #1558b0; }
+    button:hover:not(:disabled) { background-color: var(--primary-dark); }
     button.secondary { background-color: #5f6368; }
-    button.success { background-color: #188038; }
-    button.success:hover { background-color: #137333; }
-    button.warning { background-color: #e37400; }
-    button.warning:hover { background-color: #b06000; }
-    button.danger { background-color: #c5221f; padding: 7px 12px; font-size: 13px; }
-    button:disabled { background-color: #ccc; cursor: not-allowed; }
+    button.success { background-color: var(--success); }
+    button.warning { background-color: var(--warning); }
+    button.danger { background-color: var(--danger); padding: 7px 12px; }
+    button:disabled { background-color: #c4c7c5; cursor: not-allowed; }
 
     .pages-section {
-      margin-top: 24px;
-      padding-top: 12px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e8eaed;
     }
-    .pages-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .page-card {
-      border-radius: 8px;
-      padding: 10px;
-      background: #fafafa;
-      text-align: center;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-    }
-    .page-card img {
-      width: 100%;
-      height: 165px;
-      object-fit: contain;
-      background: #fff;
-      margin: 6px auto 8px;
-      cursor: pointer;
-    }
-    .page-card select {
-      width: 100%;
-      padding: 4px 6px;
-      font-size: 12px;
-      border: 1px solid #bdc1c6;
-      border-radius: 5px;
-      margin-bottom: 6px;
-      background: #fff;
-    }
-    .page-tone-box {
-      background: #f1f3f4;
-      border-radius: 6px;
-      padding: 6px;
-      margin-bottom: 8px;
-      font-size: 11px;
-      text-align: left;
-    }
-    .page-tone-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
-    .page-tone-row input[type="range"] { width: 105px; }
-    .page-meta {
-      display: flex;
-      gap: 6px;
-      justify-content: center;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 12px;
-    }
-    .page-meta input {
-      width: 48px;
-      padding: 4px;
-      border: 1px solid #bdc1c6;
-      border-radius: 4px;
-    }
-    .page-actions { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
-    .page-actions button.small { padding: 5px 8px; font-size: 12px; background: #3c4043; }
 
-    .final-print-bar {
-      margin-top: 20px;
-      text-align: center;
-      padding: 16px;
-      background: #e6f4ea;
-      border-radius: 10px;
-    }
-    .final-print-bar button.big-print { font-size: 17px; padding: 14px 32px; background-color: #188038; }
-
-    .review-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      z-index: 2000;
-      padding: 16px;
-      overflow-y: auto;
-    }
-    .review-box {
-      max-width: 720px;
-      margin: 0 auto;
-      background: #fff;
+    .inline-review-section {
+      margin-top: 14px;
+      padding: 14px;
       border-radius: 12px;
-      padding: 18px;
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+      display: none;
     }
-    .review-header {
+    .inline-review-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 10px;
+      margin-bottom: 12px;
       padding-bottom: 10px;
-      margin-bottom: 16px;
-      position: sticky;
-      top: 0;
-      background: #fff;
-      z-index: 10;
+      border-bottom: 1px solid #e0e3e7;
     }
     .review-scroll-list {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 18px;
       align-items: center;
+      max-height: 760px;
+      overflow-y: auto;
+      padding: 6px 4px 12px;
     }
     .review-sheet-card {
       width: 100%;
-      max-width: 560px;
+      max-width: 580px;
       border-radius: 10px;
       padding: 12px;
-      background: #f8f9fa;
+      background: #fff;
+      border: 1px solid var(--border);
       text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
     }
     .review-sheet-card img {
       width: 100%;
@@ -338,6 +358,29 @@
       gap: 8px;
       justify-content: center;
     }
+    .meta-chip {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: #3c4043;
+      background: #f1f3f4;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .final-print-bar {
+      margin-top: 18px;
+      text-align: center;
+      padding: 16px;
+      background: #e6f4ea;
+      border-radius: 12px;
+    }
+    .final-print-bar button.big-print {
+      font-size: 17px;
+      padding: 14px 32px;
+      background-color: var(--success);
+    }
   </style>
 </head>
 <body>
@@ -345,12 +388,7 @@
   <div class="card">
     <div class="header-bar">
       <div class="brand-wrap">
-        <img
-          id="shopLogoImg"
-          src="shop-logo.png"
-          alt="ಶ್ರೀವೀರ ಪ್ರಿಂಟರ್ಸ್ ಮೂಡಲಗಿ"
-          class="brand-logo"
-        />
+        <img id="shopLogoImg" src="shop-logo.png" alt="ಶ್ರೀವೀರ ಪ್ರಿಂಟರ್ಸ್ ಮೂಡಲಗಿ" class="brand-logo" />
         <span id="shopLogoFallback" class="brand-fallback-badge" style="display:none;">ಶ್ರೀವೀರ ಪ್ರಿಂಟರ್ಸ್</span>
         <h2>ಶ್ರೀವೀರ ಪ್ರಿಂಟರ್ಸ್ - ಸ್ಕ್ಯಾನ್ & ಪ್ರಿಂಟ್</h2>
       </div>
@@ -358,19 +396,35 @@
     </div>
 
     <div class="upload-box" id="uploadBox">
-      <div class="upload-actions">
-        <input type="file" id="fileInput" accept="image/*,application/pdf,.pdf" multiple />
+      <input type="file" id="fileInput" accept="image/*,application/pdf,.pdf" multiple />
+      <span class="upload-hint">ಒಮ್ಮೆಲೆ ಹಲವಾರು ಫೋಟೋ ಅಥವಾ PDF ಆಯ್ಕೆಮಾಡಿ (Drag & Drop ಅಥವಾ Ctrl+V ಕೂಡ ಮಾಡಬಹುದು)</span>
+    </div>
+
+    <!-- Format Selection for Customers -->
+    <div class="format-selector-box">
+      <div class="format-selector-title">1️⃣ ಪ್ರಿಂಟ್ ಫಾರ್ಮ್ಯಾಟ್ ಆಯ್ಕೆಮಾಡಿ:</div>
+      <div class="format-btns">
+        <button type="button" class="fmt-btn active" data-fmt="normal_a4" onclick="selectDocumentFormat('normal_a4')">📄 ಸಾಮಾನ್ಯ A4 ಪ್ರತಿ</button>
+        <button type="button" class="fmt-btn" data-fmt="full_aadhaar" onclick="selectDocumentFormat('full_aadhaar')">🪪 ಪೂರ್ಣ ಆಧಾರ್ ಕಾರ್ಡ್ (85×210mm)</button>
+        <button type="button" class="fmt-btn" data-fmt="id_card" onclick="selectDocumentFormat('id_card')">💳 ID Card (85×55mm)</button>
       </div>
     </div>
 
     <div class="top-options">
-      <span class="auto-badge">✨ Auto: ID Card / ಪೂರ್ತಿ ಆಧಾರ್ / A4</span>
-      <span class="per-file-tag" id="activeToneLabel">Tone</span>
-      <label class="clean-check-wrap"><input type="checkbox" id="autoCleanCheck"> Auto Clean (ಸ್ವಚ್ಛ)</label>
-      <label>ಪ್ರತಿಗಳು: <input type="number" id="globalCopies" min="1" value="1"></label>
-      <label>ಬ್ರೈಟ್‌ನೆಸ್: <input type="range" id="bright" min="60" max="170" value="106"></label>
-      <label>ಕಾಂಟ್ರಾಸ್ಟ್: <input type="range" id="contrast" min="60" max="240" value="155"></label>
-      <label><input type="checkbox" id="bwMode"> ಬ್ಲ್ಯಾಕ್ & ವೈಟ್ (Xerox)</label>
+      <div class="top-options-row">
+        <span class="per-file-tag" id="activeToneLabel">ಫಿಲ್ಟರ್: AI HD Color</span>
+        <label class="clean-check-wrap"><input type="checkbox" id="autoCleanCheck" checked> Auto Clean (ಸ್ವಚ್ಛ)</label>
+        <label>ಪ್ರತಿಗಳು (Copies): <input type="number" id="globalCopies" min="1" value="1"></label>
+        <button type="button" class="apply-all-btn" onclick="applyCurrentFilterToAll()">🌐 ಎಲ್ಲಾ ಫೈಲ್‌ಗಳಿಗೆ ಅನ್ವಯಿಸಿ</button>
+      </div>
+
+      <div class="filter-grid" id="filterGrid"></div>
+
+      <div class="fine-tune-row">
+        <label>ಬ್ರೈಟ್‌ನೆಸ್: <input type="range" id="bright" min="60" max="170" value="108"></label>
+        <label>ಕಾಂಟ್ರಾಸ್ಟ್: <input type="range" id="contrast" min="60" max="240" value="138"></label>
+        <label><input type="checkbox" id="bwMode"> B&W ಮೋಡ್</label>
+      </div>
     </div>
 
     <div class="nav-banner" id="navBanner">
@@ -389,40 +443,31 @@
       <div class="controls-left">
         <button class="secondary" onclick="rotateSource(-90)" id="rotLeftBtn" disabled>↺ ಎಡಕ್ಕೆ</button>
         <button class="secondary" onclick="rotateSource(90)" id="rotRightBtn" disabled>↻ ಬಲಕ್ಕೆ</button>
-        <button class="secondary" onclick="autoDetectCurrentFile()" id="autoOneBtn" disabled>✨ ಈ ಫೈಲ್ Auto Crop</button>
-        <button class="secondary" onclick="selectFullCurrentFile()" id="fullOneBtn" disabled>🖼️ ಈ ಫೈಲ್ ಪೂರ್ತಿ ಆಯ್ಕೆ</button>
+        <button class="secondary" onclick="autoDetectCurrentFile()" id="autoOneBtn" disabled>✨ Auto Crop</button>
+        <button class="secondary" onclick="selectFullCurrentFile()" id="fullOneBtn" disabled>🖼️ ಪೂರ್ತಿ ಆಯ್ಕೆ</button>
       </div>
-      <button class="success" id="batchCropAddBtn" disabled onclick="cropAllAndAddPages()">✂️➕ ಎಲ್ಲವನ್ನೂ ಕ್ರಾಪ್ ಮಾಡಿ ಪುಟ ಸೇರಿಸಿ</button>
+      <button class="success" id="batchCropAddBtn" disabled onclick="cropAllAndAddPages()">✂️➕ ಎಲ್ಲಾ ಕ್ರಾಪ್ ಮಾಡಿ ಪುಟ ಸೇರಿಸಿ</button>
     </div>
 
     <div class="pages-section">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <h3 style="margin:0;">ಸೇರಿಸಿದ ಪುಟಗಳು (<span id="pageCount">0</span>)</h3>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="secondary" onclick="autoPairPages()">🔗 Auto Pair (2 ಬದಿ)</button>
-          <button class="secondary" id="reviewBtn" disabled onclick="openReviewModal()">👁️ A4 ವೀಕ್ಷಿಸಿ (Review)</button>
+          <button class="secondary" id="refreshPreviewBtn" disabled onclick="renderInlineReview()">🔄 ವೀಕ್ಷಣೆ ನವೀಕರಿಸಿ</button>
           <button class="danger" id="clearBtn" disabled onclick="clearAllPages()">🗑️ ಎಲ್ಲಾ ತೆಗೆಯಿರಿ</button>
         </div>
       </div>
 
-      <div class="pages-grid" id="pagesGrid"></div>
+      <div class="inline-review-section" id="inlineReviewSection">
+        <div class="inline-review-header">
+          <h3 style="margin:0; color:#1a73e8;">A4 ಫಾರ್ಮೆಟ್ ವೀಕ್ಷಣೆ (Scroll ಮಾಡಿ)</h3>
+          <span id="reviewSummaryText" style="font-size:13px; font-weight:700; color:#5f6368;"></span>
+        </div>
+        <div class="review-scroll-list" id="reviewScrollList"></div>
+      </div>
 
       <div class="final-print-bar">
-        <button class="big-print" id="sendPrintBtn" disabled onclick="sendToShopPrinter()">🖨️ ಪ್ರಿಂಟ್‌ಗೆ ಕಳುಹಿಸಿ</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="review-modal" id="reviewModal">
-    <div class="review-box">
-      <div class="review-header">
-        <h3 style="margin:0; color:#1a73e8;">A4 ಫಾರ್ಮೆಟ್ ವೀಕ್ಷಣೆ</h3>
-        <button class="secondary" onclick="closeReviewModal()">ಮುಚ್ಚಿ</button>
-      </div>
-      <div class="review-scroll-list" id="reviewScrollList"></div>
-      <div style="margin-top:20px; text-align:right; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;">
-        <button class="secondary" onclick="closeReviewModal()">ಹಿಂತಿರುಗಿ (ತಿದ್ದುಪಡಿ)</button>
-        <button class="success" onclick="confirmAndPrintFromReview()">✅ ಸರಿ ಇದೆ — ಪ್ರಿಂಟ್‌ಗೆ ಕಳುಹಿಸಿ</button>
+        <button class="big-print" id="sendPrintBtn" disabled onclick="sendToShopPrinter()">🖨️ ಪ್ರಿಂಟ್‌ಗೆ ಕಳುಹಿಸಿ (Send to Shop)</button>
       </div>
     </div>
   </div>
@@ -437,13 +482,42 @@
     const SUPABASE_URL = "https://terrdoqmdjrscniiyqzc.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_TWj35iV1qqRgIRlccHA7QQ_hItwt2Y0";
     const STORAGE_BUCKET = "print-pdfs1";
-
     const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    if (window.pdfjsLib) {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    function ensurePdfWorker() {
+      if (window.pdfjsLib && !window.pdfjsLib.GlobalWorkerOptions.workerSrc) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      }
     }
+    ensurePdfWorker();
+
+    const COLOR_FILTERS = {
+      ai_hd_color: { label: 'AI HD Color', bright: 108, contrast: 138, sat: 120, bw: false, isBwSheet: false, useOcv: true, sharpen: true },
+      ocv_color: { label: 'OCV Color', bright: 106, contrast: 145, sat: 118, bw: false, isBwSheet: false, useOcv: true, sharpen: true },
+      vivid_light: { label: 'Vivid Light', bright: 118, contrast: 132, sat: 128, bw: false, isBwSheet: false, useOcv: false, sharpen: true },
+      sharp_black: { label: 'Sharp black', bright: 98, contrast: 230, sat: 0, bw: true, isBwSheet: true, useOcv: true, sharpen: true },
+      carbon_black: { label: 'Carbon Black', bright: 90, contrast: 240, sat: 0, bw: true, isBwSheet: true, useOcv: true, sharpen: true },
+      ocv_black: { label: 'OCV Black', bright: 104, contrast: 195, sat: 0, bw: true, isBwSheet: true, useOcv: true, sharpen: true },
+      bw: { label: 'B&W', bright: 108, contrast: 185, sat: 0, bw: true, isBwSheet: true, useOcv: false, sharpen: false },
+      color_pop: { label: 'Color Pop', bright: 112, contrast: 165, sat: 185, bw: false, isBwSheet: false, useOcv: false, sharpen: true },
+      gray: { label: 'Gray', bright: 105, contrast: 125, sat: 0, bw: true, isBwSheet: true, useOcv: false, sharpen: false }
+    };
+    const DEFAULT_FILTER_KEY = 'ai_hd_color';
+    let globalSelectedFormat = 'normal_a4';
+
+    const filterGrid = document.getElementById('filterGrid');
+    const filterButtons = {};
+    Object.entries(COLOR_FILTERS).forEach(([key, cfg]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-btn';
+      btn.textContent = cfg.label;
+      btn.dataset.filterKey = key;
+      btn.addEventListener('click', () => selectColorFilter(key));
+      filterGrid.appendChild(btn);
+      filterButtons[key] = btn;
+    });
 
     const shopLogoImg = document.getElementById('shopLogoImg');
     const shopLogoFallback = document.getElementById('shopLogoFallback');
@@ -451,9 +525,8 @@
     let logoTryIdx = 0;
     shopLogoImg.addEventListener('error', () => {
       logoTryIdx += 1;
-      if (logoTryIdx < logoCandidates.length) {
-        shopLogoImg.src = logoCandidates[logoTryIdx];
-      } else {
+      if (logoTryIdx < logoCandidates.length) shopLogoImg.src = logoCandidates[logoTryIdx];
+      else {
         shopLogoImg.style.display = 'none';
         shopLogoFallback.style.display = 'inline-flex';
       }
@@ -475,12 +548,12 @@
     const contrastInput = document.getElementById('contrast');
     const bwMode = document.getElementById('bwMode');
     const globalCopiesInput = document.getElementById('globalCopies');
-    const pagesGrid = document.getElementById('pagesGrid');
     const pageCountEl = document.getElementById('pageCount');
-    const reviewBtn = document.getElementById('reviewBtn');
+    const refreshPreviewBtn = document.getElementById('refreshPreviewBtn');
     const clearBtn = document.getElementById('clearBtn');
     const sendPrintBtn = document.getElementById('sendPrintBtn');
-    const reviewModal = document.getElementById('reviewModal');
+    const inlineReviewSection = document.getElementById('inlineReviewSection');
+    const reviewSummaryText = document.getElementById('reviewSummaryText');
     const reviewScrollList = document.getElementById('reviewScrollList');
 
     let cvReady = false;
@@ -492,6 +565,8 @@
     let activePoint = -1;
     let pointerNorm = null;
     let pages = [];
+    let isSendingPrint = false;
+    let isLoadingBatch = false;
 
     function setStatus(text, type = '') {
       if (!text) { statusPill.style.display = 'none'; return; }
@@ -500,16 +575,52 @@
       statusPill.style.display = 'inline-block';
     }
 
-    const cvStartTime = Date.now();
+    function releaseCanvas(c) {
+      if (!c) return;
+      try { c.width = 0; c.height = 0; } catch {}
+    }
+
+    function setActiveFormatButton(fmt) {
+      document.querySelectorAll('.fmt-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.fmt === fmt);
+      });
+    }
+
+    window.selectDocumentFormat = (fmt) => {
+      globalSelectedFormat = fmt;
+      setActiveFormatButton(fmt);
+      const item = batchItems[currentIndex];
+      if (item) {
+        item.format = fmt;
+      }
+      if (pages.length > 0 && batchItems.length === 0) {
+        pages.forEach(p => { p.format = fmt; });
+        applyAutomaticPairing();
+        renderInlineReview();
+      }
+    };
+
+    function setActiveFilterButton(key) {
+      Object.entries(filterButtons).forEach(([k, btn]) => {
+        btn.classList.toggle('active', k === key);
+      });
+      const cfg = COLOR_FILTERS[key] || COLOR_FILTERS[DEFAULT_FILTER_KEY];
+      const fileName = batchItems[currentIndex]?.name || '';
+      activeToneLabel.textContent = fileName
+        ? `${fileName} · ${cfg.label}`
+        : `ಫಿಲ್ಟರ್: ${cfg.label}`;
+    }
+
+    const cvStart = Date.now();
     const cvWaiter = setInterval(() => {
       if (window.cv && typeof cv.Mat === 'function') {
         cvReady = true;
         clearInterval(cvWaiter);
         if (batchItems[currentIndex]) rebuildLivePreview();
-      } else if (Date.now() - cvStartTime > 6000) {
+      } else if (Date.now() - cvStart > 15000) {
         clearInterval(cvWaiter);
       }
-    }, 250);
+    }, 300);
 
     function orderPoints(pts) {
       const bySum = [...pts].sort((a, b) => (a.x + a.y) - (b.x + b.y));
@@ -556,6 +667,79 @@
       ctx.restore();
     }
 
+    function applyOcvDocumentFilter(canvas, modeKey, sharpen = true) {
+      const out = document.createElement('canvas');
+      out.width = canvas.width;
+      out.height = canvas.height;
+      if (!cvReady || !canvas.width || !canvas.height || canvas.width * canvas.height > 4800000) {
+        out.getContext('2d').drawImage(canvas, 0, 0);
+        return out;
+      }
+
+      const mats = [];
+      const track = (m) => { mats.push(m); return m; };
+      try {
+        const src = track(cv.imread(canvas));
+
+        if (modeKey === 'ocv_black' || modeKey === 'carbon_black' || modeKey === 'sharp_black') {
+          const gray = track(new cv.Mat());
+          cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY);
+          const blur = track(new cv.Mat());
+          cv.GaussianBlur(gray, blur, new cv.Size(3, 3), 0);
+          const adapt = track(new cv.Mat());
+          const blockSize = modeKey === 'carbon_black' ? 19 : 27;
+          const cVal = modeKey === 'carbon_black' ? 11 : 9;
+          cv.adaptiveThreshold(blur, adapt, 255, cv.ADAPTIVE_THRESH_GAUSSIAN_C, cv.THRESH_BINARY, blockSize, cVal);
+          const rgba = track(new cv.Mat());
+          cv.cvtColor(adapt, rgba, cv.COLOR_GRAY2RGBA);
+          cv.imshow(out, rgba);
+          return out;
+        }
+
+        const bgr = track(new cv.Mat());
+        cv.cvtColor(src, bgr, cv.COLOR_RGBA2BGR);
+
+        const channels = track(new cv.MatVector());
+        cv.split(bgr, channels);
+        const kRaw = Math.round(Math.min(canvas.width, canvas.height) / 14);
+        const kSize = Math.min(45, Math.max(15, kRaw % 2 === 0 ? kRaw + 1 : kRaw));
+        const cleanedChannels = track(new cv.MatVector());
+
+        for (let c = 0; c < 3; c++) {
+          const ch = track(channels.get(c));
+          const bg = track(new cv.Mat());
+          cv.GaussianBlur(ch, bg, new cv.Size(kSize, kSize), 0);
+          const lifted = track(new cv.Mat());
+          cv.subtract(ch, bg, lifted);
+          const outCh = track(new cv.Mat());
+          cv.addWeighted(ch, 0.78, lifted, 0.65, 38, outCh);
+          cleanedChannels.push_back(outCh);
+        }
+
+        const mergedBgr = track(new cv.Mat());
+        cv.merge(cleanedChannels, mergedBgr);
+
+        let finalBgr = mergedBgr;
+        if (sharpen) {
+          const blurred = track(new cv.Mat());
+          cv.GaussianBlur(mergedBgr, blurred, new cv.Size(0, 0), 2.0);
+          const sharp = track(new cv.Mat());
+          cv.addWeighted(mergedBgr, 1.55, blurred, -0.55, 0, sharp);
+          finalBgr = sharp;
+        }
+
+        const mergedRgba = track(new cv.Mat());
+        cv.cvtColor(finalBgr, mergedRgba, cv.COLOR_BGR2RGBA);
+        cv.imshow(out, mergedRgba);
+        return out;
+      } catch {
+        out.getContext('2d').drawImage(canvas, 0, 0);
+        return out;
+      } finally {
+        mats.forEach(m => { try { if (m && !m.isDeleted()) m.delete(); } catch {} });
+      }
+    }
+
     function cleanDocumentCanvas(canvas, enabled = false) {
       const out = document.createElement('canvas');
       out.width = canvas.width;
@@ -564,68 +748,46 @@
         out.getContext('2d').drawImage(canvas, 0, 0);
         return out;
       }
-
-      if (cvReady && canvas.width * canvas.height < 6500000) {
-        const mats = [];
-        const track = (m) => { mats.push(m); return m; };
-        try {
-          const src = track(cv.imread(canvas));
-          const bgr = track(new cv.Mat());
-          cv.cvtColor(src, bgr, cv.COLOR_RGBA2BGR);
-
-          const channels = track(new cv.MatVector());
-          cv.split(bgr, channels);
-
-          const kSize = Math.max(45, (Math.round(Math.min(canvas.width, canvas.height) / 9) | 1));
-          const cleanedChannels = track(new cv.MatVector());
-
-          for (let c = 0; c < 3; c++) {
-            const ch = track(channels.get(c));
-            const blur = track(new cv.Mat());
-            cv.GaussianBlur(ch, blur, new cv.Size(0, 0), 1.4);
-            const sharp = track(new cv.Mat());
-            cv.addWeighted(ch, 1.55, blur, -0.55, 0, sharp);
-
-            const bg = track(new cv.Mat());
-            cv.GaussianBlur(sharp, bg, new cv.Size(kSize, kSize), 0);
-
-            const lifted = track(new cv.Mat());
-            cv.subtract(sharp, bg, lifted);
-
-            const outCh = track(new cv.Mat());
-            cv.addWeighted(sharp, 0.72, lifted, 0.7, 64, outCh);
-            cleanedChannels.push_back(outCh);
-          }
-
-          const mergedBgr = track(new cv.Mat());
-          cv.merge(cleanedChannels, mergedBgr);
-          const mergedRgba = track(new cv.Mat());
-          cv.cvtColor(mergedBgr, mergedRgba, cv.COLOR_BGR2RGBA);
-
-          cv.imshow(out, mergedRgba);
-          return out;
-        } catch {
-          // fallback
-        } finally {
-          mats.forEach(m => { try { if (m && !m.isDeleted()) m.delete(); } catch {} });
-        }
+      if (cvReady && canvas.width * canvas.height <= 4800000) {
+        const cleaned = applyOcvDocumentFilter(canvas, 'ai_hd_color', true);
+        out.getContext('2d').drawImage(cleaned, 0, 0);
+        releaseCanvas(cleaned);
+        return out;
       }
-
       const ctx = out.getContext('2d');
-      ctx.filter = 'contrast(138%) brightness(114%) saturate(105%)';
+      ctx.filter = 'contrast(130%) brightness(110%) saturate(108%)';
       ctx.drawImage(canvas, 0, 0);
       return out;
     }
 
-    function enhanceForCrispPrint(canvas, bright, contrast, bw) {
+    function getCssFilterString(item) {
+      const key = item?.filterKey || DEFAULT_FILTER_KEY;
+      const cfg = COLOR_FILTERS[key] || COLOR_FILTERS[DEFAULT_FILTER_KEY];
+      const bright = item?.bright ?? cfg.bright;
+      const contrast = item?.contrast ?? cfg.contrast;
+      const bw = !!item?.bw;
+      const sat = bw ? 0 : (item?.sat ?? cfg.sat);
+      return `brightness(${bright}%) contrast(${contrast}%) saturate(${sat}%)`;
+    }
+
+    function applyFilterToCanvas(canvas, item) {
+      const key = item?.filterKey || DEFAULT_FILTER_KEY;
+      const cfg = COLOR_FILTERS[key] || COLOR_FILTERS[DEFAULT_FILTER_KEY];
+      let base = canvas;
+      let ocvTemp = null;
+      if (cfg.useOcv && cvReady) {
+        ocvTemp = applyOcvDocumentFilter(canvas, key, cfg.sharpen);
+        base = ocvTemp;
+      }
       const out = document.createElement('canvas');
       out.width = canvas.width;
       out.height = canvas.height;
       const ctx = out.getContext('2d');
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      ctx.filter = `brightness(${bright}%) contrast(${contrast}%) ${bw ? 'grayscale(100%)' : 'grayscale(0%)'}`;
-      ctx.drawImage(canvas, 0, 0);
+      ctx.filter = getCssFilterString({ ...item, filterKey: key });
+      ctx.drawImage(base, 0, 0);
+      if (ocvTemp) releaseCanvas(ocvTemp);
       return out;
     }
 
@@ -633,19 +795,66 @@
       const item = batchItems[currentIndex];
       if (!item || !sourceCanvas.width) return;
 
-      const isCleanOn = !!item.cleanDoc;
-      if (isCleanOn) {
-        const maxSide = 1600;
+      if (previewCanvas && previewCanvas !== sourceCanvas) releaseCanvas(previewCanvas);
+
+      if (item.cleanDoc) {
+        const maxSide = 900;
         const scale = Math.min(1, maxSide / Math.max(sourceCanvas.width, sourceCanvas.height));
         const temp = document.createElement('canvas');
         temp.width = Math.max(1, Math.round(sourceCanvas.width * scale));
         temp.height = Math.max(1, Math.round(sourceCanvas.height * scale));
         temp.getContext('2d').drawImage(sourceCanvas, 0, 0, temp.width, temp.height);
         previewCanvas = cleanDocumentCanvas(temp, true);
+        releaseCanvas(temp);
       } else {
         previewCanvas = sourceCanvas;
       }
       drawStage();
+    }
+
+    function findBestQuadInMask(mask, workW, workH, imgArea) {
+      const mats = [];
+      const track = (m) => { mats.push(m); return m; };
+      let bestQuad = null;
+      let bestArea = 0;
+
+      try {
+        const contours = track(new cv.MatVector());
+        const hierarchy = track(new cv.Mat());
+        cv.findContours(mask, contours, hierarchy, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE);
+
+        for (let i = 0; i < contours.size(); i++) {
+          const cnt = track(contours.get(i));
+          const hull = track(new cv.Mat());
+          cv.convexHull(cnt, hull);
+          const area = cv.contourArea(hull);
+          if (area < imgArea * 0.12 || area > imgArea * 0.96) continue;
+
+          const peri = cv.arcLength(hull, true);
+          let found = null;
+          for (const eps of [0.02, 0.03, 0.04, 0.05]) {
+            const approx = track(new cv.Mat());
+            cv.approxPolyDP(hull, approx, eps * peri, true);
+            if (approx.rows === 4) { found = approx; break; }
+          }
+
+          if (found && area > bestArea) {
+            const pts = [];
+            for (let j = 0; j < 4; j++) {
+              pts.push({
+                x: Math.max(0.01, Math.min(0.99, found.data32S[j * 2] / workW)),
+                y: Math.max(0.01, Math.min(0.99, found.data32S[j * 2 + 1] / workH))
+              });
+            }
+            bestArea = area;
+            bestQuad = orderPoints(pts);
+          }
+        }
+      } catch {}
+      finally {
+        mats.forEach(m => { try { if (m && !m.isDeleted()) m.delete(); } catch {} });
+      }
+      return bestQuad ? { quad: bestQuad, area: bestArea } : null;
     }
 
     function detectCornersForCanvas(canvas) {
@@ -654,7 +863,8 @@
       const mats = [];
       const track = (m) => { mats.push(m); return m; };
       try {
-        const workW = 540, scale = workW / canvas.width;
+        const workW = 480;
+        const scale = workW / canvas.width;
         const workH = Math.max(1, Math.round(canvas.height * scale));
         const workCanvas = document.createElement('canvas');
         workCanvas.width = workW; workCanvas.height = workH;
@@ -667,45 +877,27 @@
         cv.GaussianBlur(gray, blur, new cv.Size(7, 7), 0);
 
         const imgArea = workW * workH;
-        let bestQuad = null, bestScore = 0;
+        const kClose = track(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(13, 13)));
+        const kDilate = track(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(5, 5)));
 
-        for (const th of [195, 175, 155]) {
-          const mask = track(new cv.Mat());
-          cv.threshold(blur, mask, th, 255, cv.THRESH_BINARY);
-          const kOpen = track(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(15, 15)));
-          const kClose = track(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(25, 25)));
-          cv.morphologyEx(mask, mask, cv.MORPH_OPEN, kOpen);
-          cv.morphologyEx(mask, mask, cv.MORPH_CLOSE, kClose);
+        const candidates = [];
+        const otsu = track(new cv.Mat());
+        cv.threshold(blur, otsu, 0, 255, cv.THRESH_BINARY + cv.THRESH_OTSU);
+        cv.morphologyEx(otsu, otsu, cv.MORPH_CLOSE, kClose);
+        const r1 = findBestQuadInMask(otsu, workW, workH, imgArea);
+        if (r1) candidates.push(r1);
 
-          const contours = track(new cv.MatVector());
-          const hierarchy = track(new cv.Mat());
-          cv.findContours(mask, contours, hierarchy, cv.RETR_EXTERNAL, cv.CHAIN_APPROX_SIMPLE);
+        const edged = track(new cv.Mat());
+        cv.Canny(blur, edged, 35, 110);
+        cv.dilate(edged, edged, kDilate);
+        cv.morphologyEx(edged, edged, cv.MORPH_CLOSE, kClose);
+        const r2 = findBestQuadInMask(edged, workW, workH, imgArea);
+        if (r2) candidates.push(r2);
 
-          for (let i = 0; i < contours.size(); i++) {
-            const cnt = contours.get(i);
-            const area = cv.contourArea(cnt);
-            if (area < imgArea * 0.06 || area > imgArea * 0.88) continue;
-            const rect = cv.minAreaRect(cnt);
-            const box = orderPoints(cv.RotatedRect.points(rect).map(p => ({
-              x: Math.max(0.01, Math.min(0.99, p.x / workW)),
-              y: Math.max(0.01, Math.min(0.99, p.y / workH))
-            })));
-            const xs = box.map(p => p.x), ys = box.map(p => p.y);
-            if (Math.max(...xs) - Math.min(...xs) > 0.96 && Math.max(...ys) - Math.min(...ys) > 0.96) continue;
-            const score = area * (1.15 - Math.max(0, (area / imgArea) - 0.55));
-            if (score > bestScore) { bestScore = score; bestQuad = box; }
-          }
-          if (bestQuad) break;
-        }
-
-        if (bestQuad) {
-          const cx = (bestQuad[0].x + bestQuad[1].x + bestQuad[2].x + bestQuad[3].x) / 4;
-          const cy = (bestQuad[0].y + bestQuad[1].y + bestQuad[2].y + bestQuad[3].y) / 4;
-          const expanded = bestQuad.map(p => ({
-            x: Math.max(0.01, Math.min(0.99, cx + (p.x - cx) * 1.03)),
-            y: Math.max(0.01, Math.min(0.99, cy + (p.y - cy) * 1.03))
-          }));
-          return quadToEightPoints(expanded);
+        releaseCanvas(workCanvas);
+        if (candidates.length > 0) {
+          candidates.sort((a, b) => b.area - a.area);
+          return quadToEightPoints(candidates[0].quad);
         }
         return fallback;
       } catch {
@@ -717,7 +909,7 @@
 
     function drawLoupe(normPt) {
       const baseCanvas = previewCanvas.width ? previewCanvas : sourceCanvas;
-      const size = 116, zoom = 2.6, lx = stageCanvas.width - size - 14, ly = 14;
+      const size = 110, zoom = 2.6, lx = stageCanvas.width - size - 14, ly = 14;
       sCtx.save();
       sCtx.beginPath(); sCtx.arc(lx + size / 2, ly + size / 2, size / 2, 0, Math.PI * 2); sCtx.clip();
       const sx = normPt.x * baseCanvas.width, sy = normPt.y * baseCanvas.height;
@@ -737,12 +929,13 @@
       const item = batchItems[currentIndex];
       const baseCanvas = previewCanvas.width ? previewCanvas : sourceCanvas;
       if (!item || !baseCanvas.width) return;
-      const maxW = Math.min(900, stageWrap.clientWidth || 900);
+      const maxW = Math.min(920, stageWrap.clientWidth || 920);
       const scale = maxW / baseCanvas.width;
-      stageCanvas.width = maxW; stageCanvas.height = Math.round(baseCanvas.height * scale);
+      stageCanvas.width = maxW;
+      stageCanvas.height = Math.round(baseCanvas.height * scale);
       sCtx.clearRect(0, 0, stageCanvas.width, stageCanvas.height);
       sCtx.save();
-      sCtx.filter = `brightness(${item.bright}%) contrast(${item.contrast}%) ${item.bw ? 'grayscale(100%)' : 'grayscale(0%)'}`;
+      sCtx.filter = getCssFilterString(item);
       sCtx.drawImage(baseCanvas, 0, 0, stageCanvas.width, stageCanvas.height);
       sCtx.restore();
 
@@ -753,7 +946,8 @@
       sCtx.rect(0, 0, stageCanvas.width, stageCanvas.height);
       sCtx.moveTo(pts[0].x, pts[0].y);
       for (let i = pts.length - 1; i >= 1; i--) sCtx.lineTo(pts[i].x, pts[i].y);
-      sCtx.closePath(); sCtx.fill('evenodd');
+      sCtx.closePath();
+      sCtx.fill('evenodd');
 
       sCtx.strokeStyle = '#00e676'; sCtx.lineWidth = 3;
       sCtx.beginPath(); sCtx.moveTo(pts[0].x, pts[0].y);
@@ -772,30 +966,88 @@
 
     function syncToneControlsFromItem(item) {
       if (!item) return;
-      brightInput.value = item.bright ?? 106;
-      contrastInput.value = item.contrast ?? 155;
+      const key = item.filterKey || DEFAULT_FILTER_KEY;
+      const cfg = COLOR_FILTERS[key] || COLOR_FILTERS[DEFAULT_FILTER_KEY];
+      brightInput.value = item.bright ?? cfg.bright;
+      contrastInput.value = item.contrast ?? cfg.contrast;
       bwMode.checked = !!item.bw;
       autoCleanCheck.checked = !!item.cleanDoc;
-      activeToneLabel.textContent = `Tone: ${item.name}`;
+      setActiveFilterButton(key);
+      setActiveFormatButton(item.format || globalSelectedFormat);
     }
+
+    window.selectColorFilter = (key) => {
+      const cfg = COLOR_FILTERS[key];
+      if (!cfg) return;
+      const item = batchItems[currentIndex];
+      if (item) {
+        item.filterKey = key;
+        item.bright = cfg.bright;
+        item.contrast = cfg.contrast;
+        item.sat = cfg.sat;
+        item.bw = cfg.bw;
+        item.isBwSheet = cfg.isBwSheet;
+        syncToneControlsFromItem(item);
+        rebuildLivePreview();
+      } else {
+        brightInput.value = cfg.bright;
+        contrastInput.value = cfg.contrast;
+        bwMode.checked = cfg.bw;
+        setActiveFilterButton(key);
+      }
+    };
+
+    window.applyCurrentFilterToAll = () => {
+      const currentItem = batchItems[currentIndex];
+      const key = currentItem?.filterKey || Object.keys(filterButtons).find(k => filterButtons[k].classList.contains('active')) || DEFAULT_FILTER_KEY;
+      const cfg = COLOR_FILTERS[key] || COLOR_FILTERS[DEFAULT_FILTER_KEY];
+      const bright = parseInt(brightInput.value, 10) || cfg.bright;
+      const contrast = parseInt(contrastInput.value, 10) || cfg.contrast;
+      const bw = !!bwMode.checked;
+      const sat = bw ? 0 : cfg.sat;
+
+      batchItems.forEach(it => {
+        it.filterKey = key; it.bright = bright; it.contrast = contrast;
+        it.sat = sat; it.bw = bw; it.isBwSheet = bw || cfg.isBwSheet;
+      });
+
+      pages.forEach(p => {
+        p.filterKey = key; p.bright = bright; p.contrast = contrast;
+        p.sat = sat; p.bw = bw; p.isBwSheet = bw || cfg.isBwSheet;
+        if (p.rawDataUrl) {
+          const im = new Image();
+          im.onload = () => {
+            const c = document.createElement('canvas');
+            c.width = im.naturalWidth; c.height = im.naturalHeight;
+            c.getContext('2d').drawImage(im, 0, 0);
+            const filtered = applyFilterToCanvas(c, p);
+            p.dataUrl = filtered.toDataURL('image/jpeg', 0.90);
+            releaseCanvas(c); releaseCanvas(filtered);
+            renderInlineReview();
+          };
+          im.src = p.rawDataUrl;
+        }
+      });
+
+      if (batchItems[currentIndex]) rebuildLivePreview();
+      setStatus(`✅ ಎಲ್ಲಾ ಫೈಲ್‌ಗಳಿಗೆ ${cfg.label} ಅನ್ವಯಿಸಲಾಗಿದೆ`, 'success');
+    };
 
     function onToneControlChange() {
       const item = batchItems[currentIndex];
       if (!item) return;
-
       const prevClean = !!item.cleanDoc;
       const newClean = !!autoCleanCheck.checked;
-
-      item.bright = parseInt(brightInput.value, 10) || 106;
-      item.contrast = parseInt(contrastInput.value, 10) || 155;
+      const key = item.filterKey || DEFAULT_FILTER_KEY;
+      const cfg = COLOR_FILTERS[key] || COLOR_FILTERS[DEFAULT_FILTER_KEY];
+      item.bright = parseInt(brightInput.value, 10) || cfg.bright;
+      item.contrast = parseInt(contrastInput.value, 10) || cfg.contrast;
       item.bw = !!bwMode.checked;
+      item.sat = item.bw ? 0 : (item.sat ?? cfg.sat);
+      item.isBwSheet = item.bw || cfg.isBwSheet;
       item.cleanDoc = newClean;
-
-      if (prevClean !== newClean) {
-        rebuildLivePreview();
-      } else {
-        drawStage();
-      }
+      if (prevClean !== newClean) rebuildLivePreview();
+      else drawStage();
     }
     brightInput.addEventListener('input', onToneControlChange);
     contrastInput.addEventListener('input', onToneControlChange);
@@ -803,11 +1055,8 @@
     autoCleanCheck.addEventListener('change', onToneControlChange);
 
     function setStageButtonsEnabled(enabled) {
-      document.getElementById('rotLeftBtn').disabled = !enabled;
-      document.getElementById('rotRightBtn').disabled = !enabled;
-      document.getElementById('autoOneBtn').disabled = !enabled;
-      document.getElementById('fullOneBtn').disabled = !enabled;
-      document.getElementById('batchCropAddBtn').disabled = !enabled;
+      ['rotLeftBtn', 'rotRightBtn', 'autoOneBtn', 'fullOneBtn', 'batchCropAddBtn']
+        .forEach(id => { document.getElementById(id).disabled = !enabled; });
     }
 
     function selectBatchItem(idx) {
@@ -816,15 +1065,17 @@
       const item = batchItems[currentIndex];
       renderImageToCanvas(item.img, item.rot, sourceCanvas);
       syncToneControlsFromItem(item);
-      stageWrap.style.display = 'block'; navBanner.style.display = 'flex';
+      stageWrap.style.display = 'block';
+      navBanner.style.display = 'flex';
       if (editingPageIndex >= 0) {
         navLabel.textContent = `ಮರು ತಿದ್ದುಪಡಿ — ಫೈಲ್ ${editingPageIndex + 1} (${item.name})`;
         prevFileBtn.disabled = true; nextFileBtn.disabled = true;
-        document.getElementById('batchCropAddBtn').textContent = '✅ ಈ ಪುಟವನ್ನು ನವೀಕರಿಸಿ (Update)';
+        document.getElementById('batchCropAddBtn').textContent = '✅ ಈ ಪುಟವನ್ನು ನವೀಕರಿಸಿ';
       } else {
         navLabel.textContent = `ಫೈಲ್ ${currentIndex + 1} / ${batchItems.length} — ${item.name}`;
-        prevFileBtn.disabled = currentIndex === 0; nextFileBtn.disabled = currentIndex === batchItems.length - 1;
-        document.getElementById('batchCropAddBtn').textContent = '✂️➕ ಎಲ್ಲವನ್ನೂ ಕ್ರಾಪ್ ಮಾಡಿ ಪುಟ ಸೇರಿಸಿ';
+        prevFileBtn.disabled = currentIndex === 0;
+        nextFileBtn.disabled = currentIndex === batchItems.length - 1;
+        document.getElementById('batchCropAddBtn').textContent = `✂️➕ ಎಲ್ಲಾ ಕ್ರಾಪ್ ಮಾಡಿ ಪುಟ ಸೇರಿಸಿ (${batchItems.length})`;
       }
       setStageButtonsEnabled(true);
       rebuildLivePreview();
@@ -834,8 +1085,8 @@
 
     function getPointerPos(e) {
       const rect = stageCanvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const clientX = (e.touches && e.touches.length) ? e.touches[0].clientX : e.clientX;
+      const clientY = (e.touches && e.touches.length) ? e.touches[0].clientY : e.clientY;
       return {
         x: Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)),
         y: Math.max(0, Math.min(1, (clientY - rect.top) / rect.height))
@@ -846,38 +1097,51 @@
       const item = batchItems[currentIndex];
       if (!item) return;
       const pos = getPointerPos(e);
-      let bestIdx = -1, bestDist = 0.08;
+      let bestIdx = -1, bestDist = 0.085;
       item.corners.forEach((c, i) => {
         const d = Math.hypot(c.x - pos.x, c.y - pos.y);
         if (d < bestDist) { bestDist = d; bestIdx = i; }
       });
-      activePoint = bestIdx; pointerNorm = bestIdx >= 0 ? pos : null; drawStage();
+      if (bestIdx >= 0) {
+        activePoint = bestIdx;
+        pointerNorm = pos;
+        item.userAdjustedCrop = true;
+        drawStage();
+      }
     }
 
     function onPointerMove(e) {
-      if (activePoint < 0) return;
+      if (activePoint < 0 || !batchItems[currentIndex]) return;
       e.preventDefault();
       const pos = getPointerPos(e);
-      const pts = batchItems[currentIndex].corners;
+      const item = batchItems[currentIndex];
+      const pts = item.corners;
+      item.userAdjustedCrop = true;
       if (activePoint === 1) {
         const dy = pos.y - (pts[0].y + pts[2].y) / 2;
-        pts[0].y = Math.max(0, Math.min(1, pts[0].y + dy)); pts[2].y = Math.max(0, Math.min(1, pts[2].y + dy));
+        pts[0].y = Math.max(0, Math.min(1, pts[0].y + dy));
+        pts[2].y = Math.max(0, Math.min(1, pts[2].y + dy));
       } else if (activePoint === 3) {
         const dx = pos.x - (pts[2].x + pts[4].x) / 2;
-        pts[2].x = Math.max(0, Math.min(1, pts[2].x + dx)); pts[4].x = Math.max(0, Math.min(1, pts[4].x + dx));
+        pts[2].x = Math.max(0, Math.min(1, pts[2].x + dx));
+        pts[4].x = Math.max(0, Math.min(1, pts[4].x + dx));
       } else if (activePoint === 5) {
         const dy = pos.y - (pts[4].y + pts[6].y) / 2;
-        pts[4].y = Math.max(0, Math.min(1, pts[4].y + dy)); pts[6].y = Math.max(0, Math.min(1, pts[6].y + dy));
+        pts[4].y = Math.max(0, Math.min(1, pts[4].y + dy));
+        pts[6].y = Math.max(0, Math.min(1, pts[6].y + dy));
       } else if (activePoint === 7) {
         const dx = pos.x - (pts[0].x + pts[6].x) / 2;
-        pts[0].x = Math.max(0, Math.min(1, pts[0].x + dx)); pts[6].x = Math.max(0, Math.min(1, pts[6].x + dx));
+        pts[0].x = Math.max(0, Math.min(1, pts[0].x + dx));
+        pts[6].x = Math.max(0, Math.min(1, pts[6].x + dx));
       } else {
         pts[activePoint] = pos;
       }
       syncMidPoints(pts); pointerNorm = pos; drawStage();
     }
 
-    function onPointerUp() { activePoint = -1; pointerNorm = null; drawStage(); }
+    function onPointerUp() {
+      if (activePoint >= 0) { activePoint = -1; pointerNorm = null; drawStage(); }
+    }
 
     stageCanvas.addEventListener('mousedown', onPointerDown);
     window.addEventListener('mousemove', onPointerMove);
@@ -887,115 +1151,142 @@
     window.addEventListener('touchend', onPointerUp);
 
     function isPdfFile(file) {
-      if (!file) return false;
-      return file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '');
+      return file && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name || ''));
+    }
+
+    function getFileSignature(file) {
+      return `${file.name || ''}::${file.size || 0}::${file.lastModified || 0}`;
+    }
+
+    function createDefaultItemMeta(defaultClean) {
+      const cfg = COLOR_FILTERS[DEFAULT_FILTER_KEY];
+      return {
+        format: globalSelectedFormat,
+        filterKey: DEFAULT_FILTER_KEY,
+        bright: cfg.bright,
+        contrast: cfg.contrast,
+        sat: cfg.sat,
+        bw: cfg.bw,
+        isBwSheet: cfg.isBwSheet,
+        cleanDoc: defaultClean
+      };
     }
 
     async function pdfFileToBatchItems(file, defaultClean) {
-      if (!window.pdfjsLib) return [];
+      ensurePdfWorker();
+      if (!window.pdfjsLib) throw new Error('PDF.js ಲೋಡ್ ಆಗಲಿಲ್ಲ');
       const buf = await file.arrayBuffer();
       const pdfDoc = await window.pdfjsLib.getDocument({ data: buf }).promise;
       const items = [];
+      const sig = getFileSignature(file);
+      const meta = createDefaultItemMeta(defaultClean);
       for (let p = 1; p <= pdfDoc.numPages; p++) {
         const page = await pdfDoc.getPage(p);
-        const viewport = page.getViewport({ scale: 2.5 });
+        const viewport = page.getViewport({ scale: 1.6 });
         const c = document.createElement('canvas');
         c.width = Math.round(viewport.width);
         c.height = Math.round(viewport.height);
         await page.render({ canvasContext: c.getContext('2d'), viewport }).promise;
-        const dataUrl = c.toDataURL('image/jpeg', 0.98);
+        const dataUrl = c.toDataURL('image/jpeg', 0.86);
+        releaseCanvas(c);
         const img = await new Promise((resolve) => {
           const im = new Image();
           im.onload = () => resolve(im);
           im.src = dataUrl;
         });
         items.push({
+          sig: `${sig}::p${p}`,
           name: `${file.name}_p${p}.jpg`,
-          img,
-          rot: 0,
+          img, rot: 0,
           corners: fullFrameEightPoints(),
-          bright: 106,
-          contrast: 155,
-          bw: false,
-          cleanDoc: defaultClean
+          userAdjustedCrop: false,
+          ...meta
         });
       }
       return items;
     }
 
     async function loadFilesIntoBatch(files, append = false) {
-      const validFiles = (files || []).filter(f => f && ((f.type && f.type.startsWith('image/')) || isPdfFile(f)));
-      if (!validFiles.length) return;
-      editingPageIndex = -1;
-      setStatus('ಫೈಲ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ...', 'sending');
-      const defaultClean = !!autoCleanCheck.checked;
-      const loaded = [];
+      if (isLoadingBatch) return;
+      isLoadingBatch = true;
+      try {
+        const validFiles = (files || []).filter(f => f && ((f.type && f.type.startsWith('image/')) || isPdfFile(f)));
+        if (!validFiles.length) return;
 
-      for (const file of validFiles) {
-        if (isPdfFile(file)) {
-          const pdfItems = await pdfFileToBatchItems(file, defaultClean);
-          loaded.push(...pdfItems);
-        } else {
-          const item = await new Promise((resolve) => {
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-              const img = new Image();
-              img.onload = () => {
-                const temp = document.createElement('canvas');
-                renderImageToCanvas(img, 0, temp);
-                resolve({
-                  name: file.name || 'pasted_image.jpg', img, rot: 0,
-                  corners: detectCornersForCanvas(temp),
-                  bright: 106, contrast: 155, bw: false, cleanDoc: defaultClean
-                });
-              };
-              img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
-          });
-          loaded.push(item);
+        const seenSigs = new Set(append ? batchItems.map(it => it.sig).filter(Boolean) : []);
+        const uniqueFiles = [];
+        for (const f of validFiles) {
+          const sig = getFileSignature(f);
+          if (seenSigs.has(sig)) continue;
+          seenSigs.add(sig);
+          uniqueFiles.push(f);
         }
-      }
+        if (!uniqueFiles.length) return;
 
-      if (!loaded.length) { setStatus('ಫೈಲ್ ಲೋಡ್ ಆಗಲಿಲ್ಲ', ''); return; }
-      if (append && batchItems.length > 0) {
-        const startIdx = batchItems.length;
-        batchItems = batchItems.concat(loaded);
-        selectBatchItem(startIdx);
-      } else {
-        batchItems = loaded;
-        selectBatchItem(0);
+        editingPageIndex = -1;
+        setStatus('ಫೈಲ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ...', 'sending');
+        const defaultClean = !!autoCleanCheck.checked;
+        const meta = createDefaultItemMeta(defaultClean);
+        const loaded = [];
+
+        for (const file of uniqueFiles) {
+          if (isPdfFile(file)) {
+            loaded.push(...await pdfFileToBatchItems(file, defaultClean));
+          } else {
+            const sig = getFileSignature(file);
+            const item = await new Promise((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onerror = () => reject(new Error('ಫೈಲ್ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ'));
+              reader.onload = (ev) => {
+                const img = new Image();
+                img.onerror = () => reject(new Error('ಇಮೇಜ್ ಲೋಡ್ ಆಗಲಿಲ್ಲ'));
+                img.onload = () => {
+                  const temp = document.createElement('canvas');
+                  renderImageToCanvas(img, 0, temp);
+                  const corners = detectCornersForCanvas(temp);
+                  releaseCanvas(temp);
+                  resolve({
+                    sig,
+                    name: file.name || 'image.jpg', img, rot: 0,
+                    corners, userAdjustedCrop: false,
+                    ...meta
+                  });
+                };
+                img.src = ev.target.result;
+              };
+              reader.readAsDataURL(file);
+            });
+            loaded.push(item);
+          }
+        }
+
+        if (!loaded.length) { setStatus('ಫೈಲ್ ಲೋಡ್ ಆಗಲಿಲ್ಲ', 'error'); return; }
+        batchItems = (append && batchItems.length > 0) ? batchItems.concat(loaded) : loaded;
+        selectBatchItem(append && batchItems.length > loaded.length ? batchItems.length - loaded.length : 0);
+        setStatus(`✅ ${batchItems.length} ಫೈಲ್ ಸಿದ್ಧವಾಗಿದೆ`, 'success');
+      } catch (err) {
+        setStatus(`ದೋಷ: ${err.message}`, 'error');
+      } finally {
+        fileInput.value = '';
+        isLoadingBatch = false;
       }
-      setStatus('✅ ಫೈಲ್ ಸಿದ್ಧವಾಗಿದೆ', 'success');
     }
 
     fileInput.addEventListener('change', async (e) => {
-      await loadFilesIntoBatch(Array.from(e.target.files || []), false);
+      const selected = Array.from(e.target.files || []);
+      if (selected.length > 0) await loadFilesIntoBatch(selected, false);
     });
-
     window.addEventListener('paste', async (e) => {
-      const items = Array.from(e.clipboardData?.items || []);
-      const files = items.map(it => it.getAsFile()).filter(Boolean);
-      if (files.length > 0) {
-        e.preventDefault();
-        await loadFilesIntoBatch(files, true);
-      }
+      const files = Array.from(e.clipboardData?.items || []).map(it => it.getAsFile()).filter(Boolean);
+      if (files.length > 0) { e.preventDefault(); await loadFilesIntoBatch(files, true); }
     });
-
-    uploadBox.addEventListener('dragover', (e) => { e.preventDefault(); uploadBox.classList.add('drag-over'); });
-    uploadBox.addEventListener('dragleave', () => uploadBox.classList.remove('drag-over'));
+    uploadBox.addEventListener('dragover', (e) => { e.preventDefault(); e.stopPropagation(); uploadBox.classList.add('drag-over'); });
+    uploadBox.addEventListener('dragleave', (e) => { e.stopPropagation(); uploadBox.classList.remove('drag-over'); });
     uploadBox.addEventListener('drop', async (e) => {
-      e.preventDefault(); uploadBox.classList.remove('drag-over');
+      e.preventDefault();
+      e.stopPropagation();
+      uploadBox.classList.remove('drag-over');
       await loadFilesIntoBatch(Array.from(e.dataTransfer?.files || []), true);
-    });
-
-    window.addEventListener('dragover', (e) => e.preventDefault());
-    window.addEventListener('drop', async (e) => {
-      const files = Array.from(e.dataTransfer?.files || []);
-      if (files.length > 0) {
-        e.preventDefault();
-        await loadFilesIntoBatch(files, true);
-      }
     });
 
     window.rotateSource = (deg) => {
@@ -1006,61 +1297,21 @@
       item.corners = detectCornersForCanvas(sourceCanvas);
       rebuildLivePreview();
     };
-
     window.selectFullCurrentFile = () => {
       const item = batchItems[currentIndex];
       if (!item) return;
-      item.corners = fullFrameEightPoints(); drawStage();
+      item.corners = fullFrameEightPoints();
+      item.userAdjustedCrop = true;
+      drawStage();
     };
-
     window.autoDetectCurrentFile = () => {
       const item = batchItems[currentIndex];
       if (!item) return;
       renderImageToCanvas(item.img, item.rot, sourceCanvas);
-      item.corners = detectCornersForCanvas(sourceCanvas); drawStage();
+      item.corners = detectCornersForCanvas(sourceCanvas);
+      item.userAdjustedCrop = true;
+      drawStage();
     };
-
-    function extractPairKey(name) {
-      const clean = (name || '').toLowerCase().replace(/\.[a-z0-9]+$/i, '');
-      const nums = clean.match(/\d{4,12}/);
-      if (nums) return nums[0];
-      const base = clean.replace(/(front|back|side1|side2|f|b|top|bottom|left|right|[-_ ]?\d)$/g, '').trim();
-      return base || clean;
-    }
-
-    function detectDocumentFormatFromImage(name, width, height) {
-      const lower = (name || '').toLowerCase();
-      if (lower.includes('photo') || lower.includes('img_') || lower.includes('pic') || lower.includes('wedding') || lower.includes('passport') || lower.includes('bill') || lower.includes('receipt')) {
-        return 'normal_a4';
-      }
-      if (lower.includes('full_aadhaar') || lower.includes('aadhaar_full') || lower.includes('eaadhaar')) {
-        return 'full_aadhaar';
-      }
-      if (lower.includes('pan') || lower.includes('voter') || lower.includes('dl') || lower.includes('license') || lower.includes('id_card') || lower.includes('card')) {
-        return 'id_card';
-      }
-      const ratio = height / Math.max(1, width);
-      if (ratio >= 1.85) return 'full_aadhaar';
-      if (ratio >= 0.52 && ratio <= 0.72 && Math.max(width, height) <= 2600) return 'id_card';
-      return 'normal_a4';
-    }
-
-    function applyToneToDataUrl(rawDataUrl, bright, contrast, bw) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement('canvas');
-          c.width = img.naturalWidth; c.height = img.naturalHeight;
-          const ctx = c.getContext('2d');
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = 'high';
-          ctx.filter = `brightness(${bright}%) contrast(${contrast}%) ${bw ? 'grayscale(100%)' : 'grayscale(0%)'}`;
-          ctx.drawImage(img, 0, 0);
-          resolve({ dataUrl: c.toDataURL('image/jpeg', 0.98), width: c.width, height: c.height });
-        };
-        img.src = rawDataUrl;
-      });
-    }
 
     function warpItemToFinalDataUrl(item) {
       const rotCanvas = document.createElement('canvas');
@@ -1072,8 +1323,8 @@
       const botW = Math.hypot(srcPts[2].x - srcPts[3].x, srcPts[2].y - srcPts[3].y);
       const leftH = Math.hypot(srcPts[3].x - srcPts[0].x, srcPts[3].y - srcPts[0].y);
       const rightH = Math.hypot(srcPts[2].x - srcPts[1].x, srcPts[2].y - srcPts[1].y);
-      const outW = Math.max(600, Math.round(Math.max(topW, botW)));
-      const outH = Math.max(600, Math.round(Math.max(leftH, rightH)));
+      const outW = Math.max(700, Math.min(1900, Math.round(Math.max(topW, botW))));
+      const outH = Math.max(700, Math.min(2400, Math.round(Math.max(leftH, rightH))));
 
       const warped = document.createElement('canvas');
       warped.width = outW; warped.height = outH;
@@ -1092,73 +1343,83 @@
           ]));
           const dstTri = track(cv.matFromArray(4, 1, cv.CV_32FC2, [0, 0, outW, 0, outW, outH, 0, outH]));
           const M = track(cv.getPerspectiveTransform(srcTri, dstTri));
-          cv.warpPerspective(src, dst, M, new cv.Size(outW, outH), cv.INTER_CUBIC, cv.BORDER_REPLICATE);
+          cv.warpPerspective(src, dst, M, new cv.Size(outW, outH), cv.INTER_LINEAR, cv.BORDER_REPLICATE);
           cv.imshow(warped, dst);
+        } catch {
+          warped.getContext('2d').drawImage(rotCanvas, 0, 0, outW, outH);
         } finally {
           mats.forEach(m => { try { if (m && !m.isDeleted()) m.delete(); } catch {} });
         }
       } else {
         warped.getContext('2d').drawImage(rotCanvas, 0, 0, outW, outH);
       }
+      releaseCanvas(rotCanvas);
 
       const cleanDoc = !!item.cleanDoc;
       const cleaned = cleanDocumentCanvas(warped, cleanDoc);
-      const rawDataUrl = cleaned.toDataURL('image/jpeg', 0.98);
-      const bright = item.bright ?? 106;
-      const contrast = item.contrast ?? 155;
-      const bw = !!item.bw;
+      releaseCanvas(warped);
 
-      const finalC = enhanceForCrispPrint(cleaned, bright, contrast, bw);
-      const format = detectDocumentFormatFromImage(item.name, outW, outH);
+      const rawDataUrl = cleaned.toDataURL('image/jpeg', 0.82);
+      const filterKey = item.filterKey || DEFAULT_FILTER_KEY;
+      const cfg = COLOR_FILTERS[filterKey] || COLOR_FILTERS[DEFAULT_FILTER_KEY];
+      const bright = item.bright ?? cfg.bright;
+      const contrast = item.contrast ?? cfg.contrast;
+      const bw = !!item.bw;
+      const sat = bw ? 0 : (item.sat ?? cfg.sat);
+      const isBwSheet = bw || cfg.isBwSheet;
+
+      const finalC = applyFilterToCanvas(cleaned, { filterKey, bright, contrast, sat, bw });
+      releaseCanvas(cleaned);
+      const dataUrl = finalC.toDataURL('image/jpeg', 0.90);
+      releaseCanvas(finalC);
 
       return {
-        dataUrl: finalC.toDataURL('image/jpeg', 0.98),
-        rawDataUrl,
-        width: outW, height: outH, format,
-        bright, contrast, bw, cleanDoc,
+        dataUrl, rawDataUrl,
+        width: outW, height: outH,
+        format: item.format || globalSelectedFormat,
+        filterKey, bright, contrast, sat, bw, isBwSheet, cleanDoc,
         rawItem: {
           name: item.name, img: item.img, rot: item.rot,
           corners: item.corners.map(p => ({ ...p })),
-          bright, contrast, bw, cleanDoc
+          userAdjustedCrop: !!item.userAdjustedCrop,
+          format: item.format || globalSelectedFormat,
+          filterKey, bright, contrast, sat, bw, isBwSheet, cleanDoc
         }
       };
     }
 
-    function rotateDataUrlToOrientation(page, wantLandscape) {
-      return new Promise((resolve) => {
-        const isLand = page.width > page.height;
-        if (isLand === wantLandscape) return resolve(page);
-        const img = new Image();
-        img.onload = () => {
-          const c = document.createElement('canvas');
-          c.width = img.naturalHeight; c.height = img.naturalWidth;
-          const ctx = c.getContext('2d');
-          ctx.translate(c.width / 2, c.height / 2);
-          ctx.rotate(Math.PI / 2);
-          ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
-          resolve({ ...page, dataUrl: c.toDataURL('image/jpeg', 0.98), width: c.width, height: c.height });
-        };
-        img.src = page.dataUrl;
-      });
+    function canPairTogether(p1, p2) {
+      if (!p1 || !p2) return false;
+      const fmt1 = p1.format || 'normal_a4';
+      const fmt2 = p2.format || 'normal_a4';
+      if (fmt1 === 'normal_a4' || fmt1 !== fmt2) return false;
+      return true;
     }
 
-    window.autoPairPages = () => {
-      if (pages.length < 2) return;
-      const groups = new Map();
-      pages.forEach((p) => {
-        const fmt = p.format || 'normal_a4';
-        const key = fmt === 'normal_a4' ? `a4_${Math.random()}` : `${fmt}::${extractPairKey(p.name)}`;
-        if (!groups.has(key)) groups.set(key, []);
-        groups.get(key).push(p);
-      });
-      const ordered = [];
-      groups.forEach((arr) => arr.forEach(item => ordered.push(item)));
-      pages = ordered;
-      renderPages();
-    };
+    function applyAutomaticPairing() {
+      // Keeps same-format cards together for clean side-by-side layout
+      const cards = pages.filter(p => p.format !== 'normal_a4');
+      const a4s = pages.filter(p => p.format === 'normal_a4');
+      pages = [...a4s, ...cards];
+      syncActionButtons();
+    }
 
-    window.cropAllAndAddPages = () => {
+    function syncActionButtons() {
+      const hasPages = pages.length > 0;
+      pageCountEl.textContent = pages.length;
+      refreshPreviewBtn.disabled = !hasPages;
+      clearBtn.disabled = !hasPages;
+      sendPrintBtn.disabled = !hasPages || isSendingPrint;
+      if (!hasPages) {
+        inlineReviewSection.style.display = 'none';
+        reviewScrollList.innerHTML = '';
+      }
+    }
+
+    window.cropAllAndAddPages = async () => {
       if (!batchItems.length) return;
+      setStatus('ವೇಗವಾಗಿ ಕ್ರಾಪ್ ಮಾಡಲಾಗುತ್ತಿದೆ...', 'sending');
+
       if (editingPageIndex >= 0) {
         const updated = warpItemToFinalDataUrl(batchItems[0]);
         pages[editingPageIndex] = { ...pages[editingPageIndex], ...updated };
@@ -1166,155 +1427,87 @@
         batchItems = []; currentIndex = -1;
         stageWrap.style.display = 'none'; navBanner.style.display = 'none';
         setStageButtonsEnabled(false);
-        renderPages(); openReviewModal(); return;
+        setStatus('✅ ನವೀಕರಿಸಲಾಗಿದೆ', 'success');
+        applyAutomaticPairing();
+        await renderInlineReview();
+        inlineReviewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
       }
+
       const copies = Math.max(1, parseInt(globalCopiesInput.value, 10) || 1);
-      batchItems.forEach(item => {
-        const warped = warpItemToFinalDataUrl(item);
-        pages.push({ ...warped, copies, name: item.name });
-      });
+      const newPages = batchItems.map(item => ({ ...warpItemToFinalDataUrl(item), copies, name: item.name }));
+
+      pages.push(...newPages);
       batchItems = []; currentIndex = -1;
       stageWrap.style.display = 'none'; navBanner.style.display = 'none'; fileInput.value = '';
       setStageButtonsEnabled(false);
-      window.autoPairPages(); renderPages(); openReviewModal();
+      setStatus(`✅ ${newPages.length} ಪುಟಗಳು ಸೇರಿವೆ`, 'success');
+      applyAutomaticPairing();
+      await renderInlineReview();
+      inlineReviewSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
     window.reEditPage = (idx) => {
       const p = pages[idx];
       if (!p || !p.rawItem) return;
-      closeReviewModal();
       editingPageIndex = idx;
       batchItems = [{
         name: p.rawItem.name, img: p.rawItem.img, rot: p.rawItem.rot,
         corners: p.rawItem.corners.map(pt => ({ ...pt })),
-        bright: p.bright ?? 106, contrast: p.contrast ?? 155, bw: !!p.bw, cleanDoc: !!p.cleanDoc
+        userAdjustedCrop: true,
+        format: p.format || globalSelectedFormat,
+        filterKey: p.filterKey || DEFAULT_FILTER_KEY,
+        bright: p.bright ?? 108, contrast: p.contrast ?? 138,
+        sat: p.sat ?? 120, bw: !!p.bw, isBwSheet: !!p.isBwSheet, cleanDoc: !!p.cleanDoc
       }];
       selectBatchItem(0);
       stageWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
     };
 
+    window.changePageFormat = (idx, newFmt) => {
+      if (!pages[idx]) return;
+      pages[idx].format = newFmt;
+      applyAutomaticPairing();
+      renderInlineReview();
+    };
+
     globalCopiesInput.onchange = () => {
       const c = Math.max(1, parseInt(globalCopiesInput.value, 10) || 1);
-      pages.forEach(p => { p.copies = c; }); renderPages();
+      pages.forEach(p => { p.copies = c; });
+      renderInlineReview();
     };
 
-    window.changePageFormat = (i, fmt) => { pages[i].format = fmt; };
-    window.changePageClean = (i, checked) => {
-      const p = pages[i];
-      if (!p || !p.rawItem) return;
-      p.cleanDoc = !!checked;
-      p.rawItem.cleanDoc = p.cleanDoc;
-      const updated = warpItemToFinalDataUrl({
-        ...p.rawItem,
-        bright: p.bright ?? 106,
-        contrast: p.contrast ?? 155,
-        bw: !!p.bw,
-        cleanDoc: p.cleanDoc
-      });
-      pages[i] = { ...p, ...updated };
-      renderPages();
-    };
-
-    window.updatePageTone = async (i, field, val) => {
-      const p = pages[i];
-      if (!p) return;
-      if (field === 'bright') p.bright = parseInt(val, 10) || 106;
-      if (field === 'contrast') p.contrast = parseInt(val, 10) || 155;
-      if (field === 'bw') p.bw = !!val;
-      if (p.rawItem) { p.rawItem.bright = p.bright; p.rawItem.contrast = p.contrast; p.rawItem.bw = p.bw; }
-      const base = p.rawDataUrl || p.dataUrl;
-      const toned = await applyToneToDataUrl(base, p.bright ?? 106, p.contrast ?? 155, !!p.bw);
-      p.dataUrl = toned.dataUrl; p.width = toned.width; p.height = toned.height;
-      renderPages();
-    };
-
-    function renderPages() {
-      pagesGrid.innerHTML = ''; pageCountEl.textContent = pages.length;
-      const hasPages = pages.length > 0;
-      reviewBtn.disabled = !hasPages; clearBtn.disabled = !hasPages; sendPrintBtn.disabled = !hasPages;
-      pages.forEach((p, idx) => {
-        const div = document.createElement('div');
-        div.className = 'page-card';
-        const isClean = !!p.cleanDoc;
-        div.innerHTML = `
-          <div><strong>ಫೈಲ್ ${idx + 1}</strong></div>
-          <img src="${p.dataUrl}" alt="Page ${idx + 1}" onclick="openReviewModal()" />
-          <select onchange="changePageFormat(${idx}, this.value)">
-            <option value="normal_a4" ${p.format === 'normal_a4' ? 'selected' : ''}>ಸಾಮಾನ್ಯ A4 (Original Size)</option>
-            <option value="id_card" ${p.format === 'id_card' ? 'selected' : ''}>🪪 ID Card (2 ಬದಿ ಒಂದೇ A4)</option>
-            <option value="full_aadhaar" ${p.format === 'full_aadhaar' ? 'selected' : ''}>🧾 ಪೂರ್ತಿ ಆಧಾರ್ (2 ಬದಿ ಒಂದೇ A4)</option>
-          </select>
-          <div class="page-tone-box">
-            <label style="display:flex; align-items:center; gap:5px; margin-bottom:5px; cursor:pointer;">
-              <input type="checkbox" ${isClean ? 'checked' : ''} onchange="changePageClean(${idx}, this.checked)"> Auto Clean
-            </label>
-            <div class="page-tone-row"><span>ಬ್ರೈಟ್</span><input type="range" min="60" max="170" value="${p.bright ?? 106}" onchange="updatePageTone(${idx}, 'bright', this.value)"></div>
-            <div class="page-tone-row"><span>ಕಾಂಟ್ರಾಸ್ಟ್</span><input type="range" min="60" max="240" value="${p.contrast ?? 155}" onchange="updatePageTone(${idx}, 'contrast', this.value)"></div>
-            <label><input type="checkbox" ${p.bw ? 'checked' : ''} onchange="updatePageTone(${idx}, 'bw', this.checked)"> B&W (Xerox)</label>
-          </div>
-          <div class="page-meta"><label>ಪ್ರತಿಗಳು: <input type="number" min="1" value="${p.copies}" onchange="changePageCopies(${idx}, this.value)"></label></div>
-          <div class="page-actions">
-            <button class="small" ${idx === 0 ? 'disabled' : ''} onclick="movePage(${idx}, -1)">↑</button>
-            <button class="small" ${idx === pages.length - 1 ? 'disabled' : ''} onclick="movePage(${idx}, 1)">↓</button>
-            <button class="warning" style="padding:5px 8px; font-size:12px;" onclick="reEditPage(${idx})">✏️ ತಿದ್ದುಪಡಿ</button>
-            <button class="danger" onclick="removePage(${idx})">ಅಳಿಸಿ</button>
-          </div>`;
-        pagesGrid.appendChild(div);
-      });
-    }
-
-    window.changePageCopies = (i, c) => { pages[i].copies = Math.max(1, parseInt(c, 10) || 1); };
-    window.movePage = (i, d) => {
-      const t = i + d;
-      if (t < 0 || t >= pages.length) return;
-      [pages[i], pages[t]] = [pages[t], pages[i]];
-      renderPages(); if (reviewModal.style.display === 'block') openReviewModal();
-    };
-    window.removePage = (i) => {
-      pages.splice(i, 1); renderPages();
-      if (pages.length === 0) closeReviewModal(); else if (reviewModal.style.display === 'block') openReviewModal();
-    };
     window.clearAllPages = () => {
       if (!confirm('ಎಲ್ಲಾ ಪುಟಗಳನ್ನು ತೆಗೆದುಹಾಕಬೇಕೇ?')) return;
-      pages = []; renderPages(); closeReviewModal(); setStatus('');
+      pages = [];
+      syncActionButtons();
+      setStatus('');
     };
 
-    function getLayoutBoxes(format, pdfW) {
-      const marginX = 16;
-      const gap = 8;
+    function getLayoutBoxes(format, pdfW, isSingleSide = false) {
+      const gap = 12;
       if (format === 'full_aadhaar') {
-        const topY = 20;
-        const boxW = (pdfW - marginX * 2 - gap) / 2;
-        const boxH = 250;
-        return [
-          { x: marginX, y: topY, w: boxW, h: boxH, landscape: false },
-          { x: marginX + boxW + gap, y: topY, w: boxW, h: boxH, landscape: false }
-        ];
+        const boxW = 85, boxH = 210, topY = 43.5;
+        if (isSingleSide) return [{ x: (pdfW - boxW) / 2, y: topY, w: boxW, h: boxH }];
+        const marginX = (pdfW - (boxW * 2 + gap)) / 2;
+        return [{ x: marginX, y: topY, w: boxW, h: boxH }, { x: marginX + boxW + gap, y: topY, w: boxW, h: boxH }];
       }
       if (format === 'id_card') {
-        const topY = 24;
-        const boxW = (pdfW - marginX * 2 - gap) / 2;
-        const boxH = 62;
-        return [
-          { x: marginX, y: topY, w: boxW, h: boxH, landscape: true },
-          { x: marginX + boxW + gap, y: topY, w: boxW, h: boxH, landscape: true }
-        ];
+        const boxW = 85, boxH = 55, topY = 24;
+        if (isSingleSide) return [{ x: (pdfW - boxW) / 2, y: topY, w: boxW, h: boxH }];
+        const marginX = (pdfW - (boxW * 2 + gap)) / 2;
+        return [{ x: marginX, y: topY, w: boxW, h: boxH }, { x: marginX + boxW + gap, y: topY, w: boxW, h: boxH }];
       }
       return null;
     }
 
-    function fitImageInBox(pdf, dataUrl, imgW, imgH, box) {
-      const pad = 2;
-      const availW = box.w - pad * 2, availH = box.h - pad * 2;
-      const ratio = imgW / imgH;
-      let rw = availW, rh = availW / ratio;
-      if (rh > availH) { rh = availH; rw = availH * ratio; }
-      const rx = box.x + pad + (availW - rw) / 2;
-      const ry = box.y + pad + (availH - rh) / 2;
-      pdf.setDrawColor(210, 214, 220);
-      pdf.setLineWidth(0.25);
-      pdf.rect(box.x, box.y, box.w, box.h);
-      pdf.addImage(dataUrl, 'JPEG', rx, ry, rw, rh, undefined, 'SLOW');
+    function loadImageAsync(url) {
+      return new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = rej;
+        im.src = url;
+      });
     }
 
     async function renderSheetsToPreviewImages() {
@@ -1322,7 +1515,7 @@
       const pdf = new jsPDF('p', 'mm', 'a4');
       const pdfW = pdf.internal.pageSize.getWidth();
       const pdfH = pdf.internal.pageSize.getHeight();
-      const marginA4 = 14;
+      const marginA4 = 12;
 
       const expanded = [];
       pages.forEach((p, origIdx) => {
@@ -1331,46 +1524,12 @@
       });
 
       const previews = [];
-      let sheets = 0;
-      let i = 0;
+      let sheets = 0, bwSheets = 0, colorSheets = 0, i = 0;
 
       while (i < expanded.length) {
-        const currentFmt = expanded[i].format || 'normal_a4';
-        const boxes = getLayoutBoxes(currentFmt, pdfW);
-        if (sheets > 0) pdf.addPage();
-
-        if (!boxes) {
-          const p = expanded[i];
-          const maxW = pdfW - marginA4 * 2;
-          const maxH = pdfH - marginA4 * 2;
-          const ratio = p.width / p.height;
-          let rw = maxW, rh = maxW / ratio;
-          if (rh > maxH) { rh = maxH; rw = maxH * ratio; }
-          const rx = (pdfW - rw) / 2;
-          const ry = (pdfH - rh) / 2;
-          pdf.addImage(p.dataUrl, 'JPEG', rx, ry, rw, rh, undefined, 'SLOW');
-
-          const pc = document.createElement('canvas');
-          pc.width = 480; pc.height = 678;
-          const pctx = pc.getContext('2d');
-          pctx.fillStyle = '#fff'; pctx.fillRect(0, 0, pc.width, pc.height);
-          const scalePx = pc.width / pdfW;
-          const img = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = p.dataUrl; });
-          pctx.drawImage(img, rx * scalePx, ry * scalePx, rw * scalePx, rh * scalePx);
-
-          previews.push({ url: pc.toDataURL('image/jpeg', 0.96), sourceIndices: [p.origIdx], label: `A4 ಪುಟ ${sheets + 1}` });
-          sheets++; i += 1; continue;
-        }
-
         const p1Raw = expanded[i];
-        const p2Raw = (expanded[i + 1] && (expanded[i + 1].format || 'normal_a4') === currentFmt)
-          ? expanded[i + 1] : null;
-
-        const p1 = await rotateDataUrlToOrientation(p1Raw, boxes[0].landscape);
-        const p2 = p2Raw ? await rotateDataUrlToOrientation(p2Raw, boxes[1].landscape) : null;
-
-        fitImageInBox(pdf, p1.dataUrl, p1.width, p1.height, boxes[0]);
-        if (p2) fitImageInBox(pdf, p2.dataUrl, p2.width, p2.height, boxes[1]);
+        const currentFmt = p1Raw.format || 'normal_a4';
+        if (sheets > 0) pdf.addPage();
 
         const pc = document.createElement('canvas');
         pc.width = 480; pc.height = 678;
@@ -1378,59 +1537,108 @@
         pctx.fillStyle = '#fff'; pctx.fillRect(0, 0, pc.width, pc.height);
         const scalePx = pc.width / pdfW;
 
-        for (let b = 0; b < 2; b++) {
-          const item = b === 0 ? p1 : p2;
-          if (!item) continue;
-          const bx = boxes[b].x * scalePx, by = boxes[b].y * scalePx, bw = boxes[b].w * scalePx, bh = boxes[b].h * scalePx;
-          pctx.strokeStyle = '#cbd5e1';
-          pctx.lineWidth = 1;
-          pctx.strokeRect(bx, by, bw, bh);
-          const img = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.src = item.dataUrl; });
-          const r = img.naturalWidth / img.naturalHeight;
-          let rw = bw - 6, rh = rw / r;
-          if (rh > bh - 6) { rh = bh - 6; rw = rh * r; }
-          pctx.drawImage(img, bx + (bw - rw) / 2, by + (bh - rh) / 2, rw, rh);
+        if (currentFmt === 'normal_a4') {
+          if (p1Raw.isBwSheet || p1Raw.bw) bwSheets++; else colorSheets++;
+          const img = await loadImageAsync(p1Raw.dataUrl);
+          const ratio = img.naturalWidth / Math.max(1, img.naturalHeight);
+          const maxW = pdfW - marginA4 * 2, maxH = pdfH - marginA4 * 2;
+          let rw = maxW, rh = maxW / ratio;
+          if (rh > maxH) { rh = maxH; rw = maxH * ratio; }
+          const rx = (pdfW - rw) / 2, ry = (pdfH - rh) / 2;
+          pdf.addImage(p1Raw.dataUrl, 'JPEG', rx, ry, rw, rh, undefined, 'FAST');
+          pctx.drawImage(img, rx * scalePx, ry * scalePx, rw * scalePx, rh * scalePx);
+          previews.push({
+            url: pc.toDataURL('image/jpeg', 0.88),
+            sourceIndices: [p1Raw.origIdx],
+            format: currentFmt,
+            label: `A4 ಪುಟ ${sheets + 1} — ಸಾಮಾನ್ಯ A4`
+          });
+          releaseCanvas(pc);
+          sheets++; i += 1; continue;
         }
 
-        const indices = p2Raw ? [p1Raw.origIdx, p2Raw.origIdx] : [p1Raw.origIdx];
-        previews.push({ url: pc.toDataURL('image/jpeg', 0.96), sourceIndices: indices, label: `A4 ಪುಟ ${sheets + 1}` });
-        sheets++;
-        i += p2Raw ? 2 : 1;
+        const p2Raw = canPairTogether(p1Raw, expanded[i + 1]) ? expanded[i + 1] : null;
+        const isSingleSide = !p2Raw;
+        const boxes = getLayoutBoxes(currentFmt, pdfW, isSingleSide);
+        const p1Bw = !!(p1Raw.isBwSheet || p1Raw.bw);
+        const p2Bw = p2Raw ? !!(p2Raw.isBwSheet || p2Raw.bw) : true;
+        if (p1Bw && p2Bw) bwSheets++; else colorSheets++;
+
+        const pair = [p1Raw, p2Raw].filter(Boolean);
+        for (let b = 0; b < pair.length; b++) {
+          const item = pair[b];
+          const box = boxes[b];
+          const img = await loadImageAsync(item.dataUrl);
+          pdf.addImage(item.dataUrl, 'JPEG', box.x, box.y, box.w, box.h, undefined, 'FAST');
+          pctx.drawImage(img, box.x * scalePx, box.y * scalePx, box.w * scalePx, box.h * scalePx);
+        }
+
+        const fmtLabel = currentFmt === 'full_aadhaar' ? 'ಪೂರ್ಣ ಆಧಾರ್ (85×210mm)' : 'ID Card (85×55mm)';
+        const sideLabel = isSingleSide ? '1 ಬದಿ' : '2 ಬದಿ (Pair)';
+        previews.push({
+          url: pc.toDataURL('image/jpeg', 0.88),
+          sourceIndices: p2Raw ? [p1Raw.origIdx, p2Raw.origIdx] : [p1Raw.origIdx],
+          format: currentFmt,
+          label: `A4 ಪುಟ ${sheets + 1} — ${fmtLabel} · ${sideLabel}`
+        });
+        releaseCanvas(pc);
+        sheets++; i += p2Raw ? 2 : 1;
       }
 
-      return { blob: pdf.output('blob'), sheets, previews };
+      return { blob: pdf.output('blob'), sheets, bwSheets, colorSheets, previews };
     }
 
-    window.openReviewModal = async () => {
+    window.renderInlineReview = async () => {
+      syncActionButtons();
       if (!pages.length) return;
-      reviewScrollList.innerHTML = '<div>...</div>';
-      reviewModal.style.display = 'block';
-      const { previews } = await renderSheetsToPreviewImages();
-      reviewScrollList.innerHTML = '';
-      previews.forEach((pObj) => {
-        const div = document.createElement('div');
-        div.className = 'review-sheet-card';
-        const editBtns = pObj.sourceIndices.map((sIdx) =>
-          `<button class="warning" onclick="reEditPage(${sIdx})">✏️ ಫೈಲ್ ${sIdx + 1}</button>`
-        ).join('');
-        div.innerHTML = `
-          <div><strong>${pObj.label}</strong></div>
-          <img src="${pObj.url}" alt="${pObj.label}" />
-          <div class="review-sheet-actions">${editBtns}</div>
-        `;
-        reviewScrollList.appendChild(div);
-      });
+      inlineReviewSection.style.display = 'block';
+      reviewScrollList.innerHTML = '<div style="padding:20px; color:#555;">A4 ಪುಟಗಳನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ...</div>';
+      try {
+        const { sheets, bwSheets, colorSheets, previews } = await renderSheetsToPreviewImages();
+        reviewSummaryText.textContent = `ಒಟ್ಟು A4 ಪುಟಗಳು: ${sheets} (B&W: ${bwSheets}, Color: ${colorSheets})`;
+        reviewScrollList.innerHTML = '';
+        previews.forEach((pObj) => {
+          const div = document.createElement('div');
+          div.className = 'review-sheet-card';
+          const editBtns = pObj.sourceIndices.map((sIdx) =>
+            `<button class="warning" onclick="reEditPage(${sIdx})">✏️ ತಿದ್ದುಪಡಿ (${sIdx + 1})</button>`
+          ).join('');
+          const swapBtn = pObj.sourceIndices.length === 2
+            ? `<button class="secondary" onclick="swapPair(${pObj.sourceIndices[0]}, ${pObj.sourceIndices[1]})">⇄ 2 ಬದಿ ಬದಲಿಸಿ</button>`
+            : '';
+          const fmtSwitch = `
+            <select style="padding:6px; border-radius:6px; font-weight:700;" onchange="changePageFormat(${pObj.sourceIndices[0]}, this.value)">
+              <option value="normal_a4" ${pObj.format === 'normal_a4' ? 'selected' : ''}>📄 ಸಾಮಾನ್ಯ A4</option>
+              <option value="full_aadhaar" ${pObj.format === 'full_aadhaar' ? 'selected' : ''}>🪪 ಪೂರ್ಣ ಆಧಾರ್</option>
+              <option value="id_card" ${pObj.format === 'id_card' ? 'selected' : ''}>💳 ID Card</option>
+            </select>
+          `;
+          div.innerHTML = `
+            <div><strong>${pObj.label}</strong></div>
+            <img src="${pObj.url}" alt="${pObj.label}" />
+            <div class="review-sheet-actions">${fmtSwitch}${editBtns}${swapBtn}</div>
+          `;
+          reviewScrollList.appendChild(div);
+        });
+      } catch (err) {
+        reviewScrollList.innerHTML = `<div style="color:#c5221f;">ದೋಷ: ${err.message}</div>`;
+      }
     };
 
-    window.closeReviewModal = () => { reviewModal.style.display = 'none'; };
-    window.confirmAndPrintFromReview = () => { closeReviewModal(); sendToShopPrinter(); };
+    window.swapPair = (a, b) => {
+      if (pages[a] && pages[b]) {
+        [pages[a], pages[b]] = [pages[b], pages[a]];
+        renderInlineReview();
+      }
+    };
 
     window.sendToShopPrinter = async function () {
-      if (!pages.length) return;
+      if (!pages.length || isSendingPrint) return;
+      isSendingPrint = true;
       sendPrintBtn.disabled = true;
       setStatus('ಪ್ರಿಂಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ...', 'sending');
       try {
-        const { blob, sheets } = await renderSheetsToPreviewImages();
+        const { blob, sheets, bwSheets, colorSheets } = await renderSheetsToPreviewImages();
         const jobId = `PRINT-${Date.now()}`;
         const pdfPath = `${jobId}/${jobId}_${sheets}_Sheets.pdf`;
 
@@ -1439,19 +1647,24 @@
         if (upErr) throw new Error(upErr.message);
 
         const { error: insErr } = await supabase.from('orders').insert({
-          id: jobId, pdf_path: pdfPath, bw_sheets: sheets, color_sheets: 0, total_amount: 0, status: 'pending'
+          id: jobId, pdf_path: pdfPath, bw_sheets: bwSheets, color_sheets: colorSheets, total_amount: 0, status: 'pending'
         });
         if (insErr) throw new Error(insErr.message);
 
-        setStatus('✅ ಪ್ರಿಂಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!', 'success');
-        alert(`✅ ನಿಮ್ಮ ಫೈಲ್ ಯಶಸ್ವಿಯಾಗಿ ಪ್ರಿಂಟ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!\n\nಆರ್ಡರ್ ID: ${jobId}\nಒಟ್ಟು A4 ಪುಟಗಳು: ${sheets}\n\nದಯವಿಟ್ಟು ಕೌಂಟರ್‌ನಲ್ಲಿ ನಿಮ್ಮ ಪ್ರಿಂಟ್ ಪಡೆಯಿರಿ.`);
-        pages = []; renderPages();
+        setStatus('✅ ಕೌಂಟರ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!', 'success');
+        alert(`✅ ನಿಮ್ಮ ಫೈಲ್ ಯಶಸ್ವಿಯಾಗಿ ಶಾಪ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ!\n\nಆರ್ಡರ್ ID: ${jobId}\nಒಟ್ಟು A4 ಪುಟಗಳು: ${sheets} (B&W: ${bwSheets}, Color: ${colorSheets})\n\nಶಾಪ್ ಮಾಲೀಕರು ಪರಿಶೀಲಿಸಿ Approve ಮಾಡಿದ ತಕ್ಷಣ ಪ್ರಿಂಟ್ ಬರುತ್ತದೆ.`);
+        pages = [];
+        syncActionButtons();
       } catch (err) {
         alert(`❌ ದೋಷ: ${err.message}`);
-        setStatus('ದೋಷ ಉಂಟಾಗಿದೆ', '');
-        sendPrintBtn.disabled = false;
+        setStatus('ದೋಷ ಉಂಟಾಗಿದೆ', 'error');
+      } finally {
+        isSendingPrint = false;
+        sendPrintBtn.disabled = pages.length === 0;
       }
     };
+
+    setActiveFilterButton(DEFAULT_FILTER_KEY);
   </script>
 </body>
 </html>
